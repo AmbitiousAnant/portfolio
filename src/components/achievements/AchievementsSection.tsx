@@ -16,11 +16,11 @@ export function AchievementsSection() {
     <section
       id="achievements"
       className={cn(
-        'relative border-t border-slate-800/70 bg-[#04070e] py-24 sm:py-32',
+        'relative border-t border-white/8 bg-[#060811] py-24 sm:py-32',
         pulsingSection === 'achievements' && 'section-route-pulse'
       )}
     >
-      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-30" />
+      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-25" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -32,7 +32,7 @@ export function AchievementsSection() {
 
         {/* Achievements Grid */}
         <div className="mt-12">
-          <div className="mb-5 flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-cyan-300 uppercase">
+          <div className="mb-5 flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-sky-300 uppercase">
             <Trophy className="h-4 w-4" />
             <span>COMPETITIVE & HACKATHON ACHIEVEMENTS</span>
           </div>
@@ -54,17 +54,17 @@ export function AchievementsSection() {
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-[#8e9ab2] uppercase">
                     {item.category}
                   </span>
-                  <span className="rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[11px] text-cyan-200">
+                  <span className="rounded-md border border-sky-300/30 bg-sky-300/10 px-2 py-0.5 font-mono text-[11px] text-sky-200">
                     {item.metric}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-slate-50">
+                <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2 text-sm leading-relaxed text-[#a1acc2]">
                   {item.detail}
                 </p>
               </motion.div>
@@ -97,16 +97,16 @@ export function AchievementsSection() {
                     <BadgeCheck className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="font-mono text-[11px] tracking-[0.14em] text-slate-400 uppercase">
+                    <div className="font-mono text-[11px] tracking-[0.14em] text-[#8e9ab2] uppercase">
                       {cert.issuer}
                     </div>
-                    <h3 className="mt-1 font-display text-base font-semibold text-slate-100 sm:text-lg">
+                    <h3 className="mt-1 font-display text-base font-semibold text-white sm:text-lg">
                       {cert.title}
                     </h3>
                   </div>
                 </div>
 
-                <span className="shrink-0 rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-200">
+                <span className="shrink-0 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-slate-200">
                   {cert.credentialDetail}
                 </span>
               </motion.div>

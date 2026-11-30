@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
@@ -7,15 +8,21 @@ import {
   ChevronRight,
   Layers,
   MoveHorizontal,
+  Sparkles,
 } from 'lucide-react';
-import { GitHubIcon } from '@/components/shared/BrandIcons';
 import type { ProjectItem } from '@/types/portfolio';
 import {
   useIsCompactViewport,
   useReducedMotionPreference,
+  useWebGLSupport,
 } from '@/hooks/useViewportAndMotion';
+import { GitHubIcon } from '@/components/shared/BrandIcons';
 import { cn, wrapCircularOffset } from '@/lib/utils';
 import { ProjectVisualMockup } from './ProjectVisualMockup';
+
+const ScatterCylinderCanvas = dynamic(() => import('./ScatterCylinderCanvas'), {
+  ssr: false,
+});
 
 interface CylindricalCarouselProps {
   projects: ProjectItem[];
@@ -23,8 +30,8 @@ interface CylindricalCarouselProps {
   onSelectIndex: (index: number, triggerDetailPulse?: boolean) => void;
 }
 
-const CYLINDER_RADIUS = 500;
-const ARC_STEP_DEG = 56;
+const CYLINDER_RADIUS = 470;
+const ARC_STEP_DEG = 54;
 
 export function CylindricalCarousel({
   projects,
@@ -33,75 +40,102 @@ export function CylindricalCarousel({
 }: CylindricalCarouselProps) {
   const isCompact = useIsCompactViewport();
   const reducedMotion = useReducedMotionPreference();
+  const webglSupported = useWebGLSupport();
   const count = projects.length;
 
-  // Continuous rotation state for silky inertia & drag physics
   const rotationRef = useRef<number>(activeIndex);
-  const targetRef = useRef<number>(activeIndex);
   const velocityRef = useRef<number>(0);
-  const draggingRef = useRef<boolean>(false);
+  const modeRef = useRef<'idle' | 'drag' | 'coast' | 'snap'>('idle');
+  const snapTargetRef = useRef<number>(activeIndex);
   const dragMovedRef = useRef<boolean>(false);
   const lastPointerXRef = useRef<number>(0);
   const lastPointerTimeRef = useRef<number>(0);
-  const [renderRotation, setRenderRotation] = useState<number>(activeIndex);
 
-  // Sync external index changes cleanly
+  const [renderRotation, setRenderRotation] = useState<number>(activeIndex);
+  const [isDraggingUI, setIsDraggingUI] = useState<boolean>(false);
+  const [scatterPulse, setScatterPulse] = useState<number>(0);
+
+  const triggerScatter = useCallback(() => {
+    if (reducedMotion) return;
+    setScatterPulse(1);
+    window.setTimeout(() => setScatterPulse(0), 420);
+  }, [reducedMotion]);
+
+  // Smoothly animate toward external activeIndex selections (button clicks, tabs, keyboard)
   useEffect(() => {
     if (isCompact || reducedMotion) {
       rotationRef.current = activeIndex;
-      targetRef.current = activeIndex;
+      snapTargetRef.current = activeIndex;
+      modeRef.current = 'idle';
       return;
     }
-    if (!draggingRef.current) {
+
+    if (modeRef.current === 'drag') return;
+
+    const currentNearest = ((Math.round(rotationRef.current) % count) + count) % count;
+    if (currentNearest !== activeIndex || modeRef.current === 'idle') {
       const diff = wrapCircularOffset(activeIndex, rotationRef.current, count);
-      targetRef.current = rotationRef.current + diff;
+      if (Math.abs(diff) > 0.001) {
+        snapTargetRef.current = rotationRef.current + diff;
+        velocityRef.current = 0;
+        modeRef.current = 'snap';
+      }
     }
   }, [activeIndex, count, isCompact, reducedMotion]);
 
-  // Animation loop with spring + inertia
+  // Unified physics loop: Drag -> Coast Inertia -> Clean Spring Snap
   useEffect(() => {
     if (isCompact || reducedMotion) return;
 
     let rafId = 0;
 
     const tick = () => {
-      if (!draggingRef.current) {
-        if (Math.abs(velocityRef.current) > 0.002) {
-          rotationRef.current += velocityRef.current;
-          velocityRef.current *= 0.92;
-          const snapped = Math.round(rotationRef.current);
-          targetRef.current = snapped;
-        } else {
+      const mode = modeRef.current;
+
+      if (mode === 'coast') {
+        rotationRef.current += velocityRef.current;
+        velocityRef.current *= 0.91;
+
+        if (Math.abs(velocityRef.current) < 0.012) {
           velocityRef.current = 0;
-          const delta = targetRef.current - rotationRef.current;
-          if (Math.abs(delta) > 0.0008) {
-            rotationRef.current += delta * 0.14;
-          } else {
-            rotationRef.current = targetRef.current;
-          }
+          const snapped = Math.round(rotationRef.current);
+          snapTargetRef.current = snapped;
+          modeRef.current = 'snap';
+          const normalized = ((snapped % count) + count) % count;
+          onSelectIndex(normalized, false);
+        }
+      } else if (mode === 'snap') {
+        const delta = snapTargetRef.current - rotationRef.current;
+        if (Math.abs(delta) < 0.001) {
+          rotationRef.current = snapTargetRef.current;
+          modeRef.current = 'idle';
+        } else {
+          rotationRef.current += delta * 0.16;
         }
       }
+
       setRenderRotation(rotationRef.current);
       rafId = window.requestAnimationFrame(tick);
     };
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [activeIndex, isCompact, reducedMotion]);
+  }, [count, isCompact, onSelectIndex, reducedMotion]);
 
   const stepBy = useCallback(
     (delta: number) => {
       const next = ((activeIndex + delta) % count + count) % count;
+      triggerScatter();
       onSelectIndex(next, false);
     },
-    [activeIndex, count, onSelectIndex]
+    [activeIndex, count, onSelectIndex, triggerScatter]
   );
 
-  // Pointer Drag Handlers (Desktop Cylinder)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (isCompact || reducedMotion) return;
     if ((e.target as HTMLElement).closest('a, button')) return;
-    draggingRef.current = true;
+    modeRef.current = 'drag';
+    setIsDraggingUI(true);
     dragMovedRef.current = false;
     velocityRef.current = 0;
     lastPointerXRef.current = e.clientX;
@@ -110,7 +144,7 @@ export function CylindricalCarousel({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current || isCompact || reducedMotion) return;
+    if (modeRef.current !== 'drag' || isCompact || reducedMotion) return;
     const now = performance.now();
     const dx = e.clientX - lastPointerXRef.current;
     const dt = Math.max(8, now - lastPointerTimeRef.current);
@@ -119,22 +153,40 @@ export function CylindricalCarousel({
       dragMovedRef.current = true;
     }
 
-    const rotationDelta = -dx / 280;
+    const rotationDelta = -dx / 260;
     rotationRef.current += rotationDelta;
-    velocityRef.current = (rotationDelta / dt) * 14;
+    velocityRef.current = Math.max(-0.22, Math.min(0.22, (rotationDelta / dt) * 14));
 
     lastPointerXRef.current = e.clientX;
     lastPointerTimeRef.current = now;
   };
 
   const handlePointerUp = () => {
-    if (!draggingRef.current) return;
-    draggingRef.current = false;
+    if (modeRef.current !== 'drag') return;
+    setIsDraggingUI(false);
 
-    const projected = Math.round(rotationRef.current + velocityRef.current * 4.5);
-    const normalized = ((projected % count) + count) % count;
-    targetRef.current = projected;
-    onSelectIndex(normalized, false);
+    if (Math.abs(velocityRef.current) >= 0.014) {
+      modeRef.current = 'coast';
+    } else {
+      const snapped = Math.round(rotationRef.current);
+      snapTargetRef.current = snapped;
+      modeRef.current = 'snap';
+      const normalized = ((snapped % count) + count) % count;
+      onSelectIndex(normalized, false);
+    }
+  };
+
+  // Horizontal trackpad/shift-wheel rotation — NEVER traps vertical page scrolling
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (isCompact || reducedMotion) return;
+    const horizontalIntent =
+      Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+    if (!horizontalIntent) return;
+    e.preventDefault();
+    const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(raw) > 22) {
+      stepBy(raw > 0 ? 1 : -1);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -145,14 +197,15 @@ export function CylindricalCarousel({
       e.preventDefault();
       stepBy(1);
     } else if (e.key === 'Enter') {
-      const detail = document.getElementById('project-detail-stage');
-      detail?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      document
+        .getElementById('project-detail-stage')
+        ?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
   const displayedRotation = isCompact || reducedMotion ? activeIndex : renderRotation;
 
-  // Mobile Lightweight Perspective Deck
+  // Mobile Lightweight Perspective Carousel
   if (isCompact) {
     return (
       <div className="space-y-5">
@@ -169,19 +222,19 @@ export function CylindricalCarousel({
                 onClick={() => onSelectIndex(idx, true)}
                 className={cn(
                   'lab-panel w-[86vw] max-w-sm shrink-0 snap-center rounded-2xl p-5 transition-all',
-                  isActive ? 'border-cyan-400/50' : 'opacity-75'
+                  isActive ? 'border-sky-300/45' : 'opacity-75'
                 )}
               >
-                <div className="flex items-center justify-between font-mono text-[11px] text-cyan-300">
+                <div className="flex items-center justify-between font-mono text-[11px] text-sky-300">
                   <span>{project.number}</span>
-                  <span className="rounded border border-slate-700 bg-slate-900/70 px-2 py-0.5 text-[10px] text-slate-300">
+                  <span className="rounded border border-white/12 bg-white/[0.04] px-2 py-0.5 text-[10px] text-slate-200">
                     {project.status}
                   </span>
                 </div>
-                <h3 className="mt-2 font-display text-2xl font-bold text-slate-50">
+                <h3 className="mt-2 font-display text-2xl font-bold text-white">
                   {project.title}
                 </h3>
-                <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-slate-400 uppercase">
+                <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#8e9ab2] uppercase">
                   {project.category}
                 </p>
                 <div className="mt-4">
@@ -194,13 +247,13 @@ export function CylindricalCarousel({
                   {project.cardTech.slice(0, 4).map((t) => (
                     <span
                       key={t}
-                      className="rounded border border-slate-800 bg-[#050811] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                      className="rounded border border-white/10 bg-[#04050a] px-2 py-0.5 font-mono text-[10px] text-slate-200"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/8 pt-3">
                   <button
                     type="button"
                     onClick={(e) => {
@@ -210,7 +263,7 @@ export function CylindricalCarousel({
                         .getElementById('project-detail-stage')
                         ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="rounded-lg border border-cyan-400/40 bg-cyan-400/15 px-3 py-1.5 font-mono text-[11px] text-cyan-200"
+                    className="rounded-lg bg-white px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#04050a]"
                   >
                     Explore Project
                   </button>
@@ -219,7 +272,7 @@ export function CylindricalCarousel({
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-slate-100"
                       aria-label={`${project.title} GitHub`}
                     >
                       <GitHubIcon className="h-3.5 w-3.5" />
@@ -229,7 +282,7 @@ export function CylindricalCarousel({
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/40 bg-cyan-400/10 text-cyan-300"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-sky-300/40 bg-sky-300/10 text-sky-200"
                         aria-label={`${project.title} Live Demo`}
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -247,18 +300,18 @@ export function CylindricalCarousel({
             type="button"
             onClick={() => stepBy(-1)}
             aria-label="Previous project"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#070b14] px-3 py-2 font-mono text-xs text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#080a12] px-3 py-2 font-mono text-xs text-slate-100"
           >
             <ChevronLeft className="h-4 w-4" /> PREV
           </button>
-          <span className="font-mono text-xs text-cyan-300">
+          <span className="font-mono text-xs text-sky-300">
             0{activeIndex + 1} / 0{count}
           </span>
           <button
             type="button"
             onClick={() => stepBy(1)}
             aria-label="Next project"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#070b14] px-3 py-2 font-mono text-xs text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#080a12] px-3 py-2 font-mono text-xs text-slate-100"
           >
             NEXT <ChevronRight className="h-4 w-4" />
           </button>
@@ -271,22 +324,46 @@ export function CylindricalCarousel({
     <div
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      onWheel={handleWheel}
       role="region"
-      aria-label="Interactive 3D Cylindrical Project Carousel. Use left and right arrow keys or drag to rotate."
-      className="relative rounded-3xl border border-slate-800/80 bg-[#050811]/70 px-4 pt-6 pb-8 focus-visible:outline-2 focus-visible:outline-cyan-400"
+      aria-label="Interactive 3D Scatter Cylinder Project Carousel. Drag horizontally, press arrow keys, or click Scatter."
+      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#060811]/85 px-4 pt-6 pb-7 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.95)] focus-visible:outline-2 focus-visible:outline-sky-300"
     >
-      {/* Top Cylinder Telemetry & Drag Hint */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-4 px-2 font-mono text-[11px] tracking-[0.16em] text-slate-400 uppercase">
-        <div className="inline-flex items-center gap-2 text-cyan-300">
-          <MoveHorizontal className="h-3.5 w-3.5" />
-          <span>DRAG CYLINDER OR USE ARROW KEYS</span>
+      {/* Live WebGL 3D Scatter Cylinder Lattice Backdrop */}
+      {webglSupported && !reducedMotion ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-85"
+        >
+          <ScatterCylinderCanvas
+            rotationValue={displayedRotation}
+            scatterPulse={scatterPulse}
+            isDragging={isDraggingUI}
+            isCompact={isCompact}
+          />
         </div>
+      ) : null}
+
+      {/* Top Cylinder Telemetry & Scatter Action */}
+      <div className="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-4 px-2 font-mono text-[11px] tracking-[0.16em] text-[#8e9ab2] uppercase">
+        <div className="inline-flex items-center gap-2 text-sky-300">
+          <MoveHorizontal className="h-3.5 w-3.5" />
+          <span>DRAG CYLINDER · SHIFT+WHEEL · ARROW KEYS</span>
+        </div>
+
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={triggerScatter}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10px] text-sky-200 transition-colors hover:border-sky-300/45 hover:bg-sky-300/10"
+          >
+            <Sparkles className="h-3 w-3" />
+            <span>SCATTER PULSE</span>
+          </button>
+          <span className="text-white/20">|</span>
           <span>
-            ACTIVE NODE: 0{activeIndex + 1} / 0{count}
+            0{activeIndex + 1} / 0{count} · {projects[activeIndex]?.title}
           </span>
-          <span className="text-slate-600">|</span>
-          <span className="text-slate-300">{projects[activeIndex]?.title}</span>
         </div>
       </div>
 
@@ -296,33 +373,12 @@ export function CylindricalCarousel({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative mx-auto h-[490px] w-full cursor-grab overflow-hidden select-none active:cursor-grabbing"
+        className="relative z-10 mx-auto h-[500px] w-full cursor-grab overflow-visible select-none active:cursor-grabbing"
         style={{
-          perspective: '1650px',
+          perspective: '1600px',
           perspectiveOrigin: '50% 48%',
         }}
       >
-        {/* Architectural Cylinder Top & Bottom Orbit Rings */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          <div
-            className="absolute h-[540px] w-[540px] rounded-full border border-cyan-400/15"
-            style={{
-              transform: `translate3d(0, -215px, -${CYLINDER_RADIUS * 0.65}px) rotateX(82deg) rotateZ(${(-displayedRotation * ARC_STEP_DEG).toFixed(2)}deg)`,
-            }}
-          />
-          <div
-            className="absolute h-[580px] w-[580px] rounded-full border border-violet-400/15"
-            style={{
-              transform: `translate3d(0, 215px, -${CYLINDER_RADIUS * 0.65}px) rotateX(82deg) rotateZ(${(-displayedRotation * ARC_STEP_DEG).toFixed(2)}deg)`,
-            }}
-          />
-        </div>
-
-        {/* 3D Orbital Cards */}
         <div
           className="relative flex h-full w-full items-center justify-center"
           style={{ transformStyle: 'preserve-3d' }}
@@ -333,14 +389,16 @@ export function CylindricalCarousel({
             const thetaDeg = offset * ARC_STEP_DEG;
             const thetaRad = (thetaDeg * Math.PI) / 180;
 
-            const tx = Math.sin(thetaRad) * CYLINDER_RADIUS;
-            const tz = Math.cos(thetaRad) * CYLINDER_RADIUS - CYLINDER_RADIUS;
-            const scale = Math.max(0.64, 1 - absOffset * 0.14);
-            // Smoothly hide rear wrap zone around ±2
+            const scatterRadialBoost = isDraggingUI ? 45 : scatterPulse * 35;
+            const radius = CYLINDER_RADIUS + scatterRadialBoost;
+
+            const tx = Math.sin(thetaRad) * radius;
+            const tz = Math.cos(thetaRad) * radius - radius;
+            const scale = Math.max(0.68, 1 - absOffset * 0.13);
             const opacity =
-              absOffset > 1.55
-                ? Math.max(0.06, 1 - (absOffset - 1.55) * 2.1)
-                : Math.max(0.45, 1 - absOffset * 0.28);
+              absOffset > 1.5
+                ? Math.max(0.08, 1 - (absOffset - 1.5) * 1.9)
+                : Math.max(0.52, 1 - absOffset * 0.24);
 
             const isCentered = idx === activeIndex && absOffset < 0.35;
             const zIndex = Math.round(100 - absOffset * 25);
@@ -354,8 +412,12 @@ export function CylindricalCarousel({
                     onSelectIndex(idx, true);
                     document
                       .getElementById('project-detail-stage')
-                      ?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+                      ?.scrollIntoView({
+                        behavior: reducedMotion ? 'auto' : 'smooth',
+                        block: 'start',
+                      });
                   } else {
+                    triggerScatter();
                     onSelectIndex(idx, false);
                   }
                 }}
@@ -367,25 +429,25 @@ export function CylindricalCarousel({
                   backfaceVisibility: 'hidden',
                 }}
                 className={cn(
-                  'lab-panel absolute w-[390px] max-w-[88vw] rounded-2xl p-6 transition-[border-color,box-shadow] duration-300',
+                  'lab-panel absolute w-[396px] max-w-[88vw] rounded-2xl p-6 transition-[border-color,box-shadow] duration-300',
                   isCentered
-                    ? 'border-cyan-400/55 shadow-[0_32px_80px_-22px_rgba(34,211,238,0.28)]'
-                    : 'cursor-pointer border-slate-700/50 hover:border-cyan-400/35'
+                    ? 'border-sky-300/45 shadow-[0_32px_90px_-20px_rgba(125,211,252,0.22)]'
+                    : 'cursor-pointer border-white/10 hover:border-sky-300/35'
                 )}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs tracking-[0.2em] text-cyan-300">
+                  <span className="font-mono text-xs tracking-[0.2em] text-sky-300">
                     PROJECT {project.number}
                   </span>
-                  <span className="rounded-full border border-slate-700/80 bg-slate-900/90 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-slate-200">
+                  <span className="rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-slate-200">
                     {project.status}
                   </span>
                 </div>
 
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-50">
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white">
                   {project.title}
                 </h3>
-                <p className="mt-0.5 truncate font-mono text-[10px] tracking-[0.14em] text-slate-400 uppercase">
+                <p className="mt-0.5 truncate font-mono text-[10px] tracking-[0.14em] text-[#8e9ab2] uppercase">
                   {project.category}
                 </p>
 
@@ -393,7 +455,7 @@ export function CylindricalCarousel({
                   <ProjectVisualMockup type={project.visualType} compact />
                 </div>
 
-                <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-slate-300">
+                <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-[#b2bdd1]">
                   {project.shortDescription}
                 </p>
 
@@ -401,14 +463,14 @@ export function CylindricalCarousel({
                   {project.cardTech.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-slate-800 bg-[#050811] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                      className="rounded-md border border-white/10 bg-[#04050a]/80 px-2 py-0.5 font-mono text-[10px] text-slate-200"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-800/80 pt-3.5">
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/8 pt-3.5">
                   <button
                     type="button"
                     onClick={(e) => {
@@ -424,8 +486,8 @@ export function CylindricalCarousel({
                     className={cn(
                       'inline-flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors',
                       isCentered
-                        ? 'bg-cyan-400 text-[#030508] hover:bg-cyan-300'
-                        : 'border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-cyan-400/50'
+                        ? 'bg-white text-[#04050a] hover:bg-sky-100'
+                        : 'border border-white/15 bg-white/[0.05] text-slate-100 hover:border-sky-300/45'
                     )}
                   >
                     <Layers className="h-3.5 w-3.5" />
@@ -438,7 +500,7 @@ export function CylindricalCarousel({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.title} GitHub Repository`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/80 text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-slate-200 transition-colors hover:border-sky-300/50 hover:text-white"
                     >
                       <GitHubIcon className="h-3.5 w-3.5" />
                     </a>
@@ -448,7 +510,7 @@ export function CylindricalCarousel({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} Live Deployment`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/35 bg-cyan-400/10 text-cyan-300 transition-colors hover:bg-cyan-400/20"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-sky-300/35 bg-sky-300/10 text-sky-200 transition-colors hover:bg-sky-300/20"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
@@ -462,13 +524,13 @@ export function CylindricalCarousel({
       </div>
 
       {/* Bottom Controls + Pagination */}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/70 pt-4">
+      <div className="relative z-10 mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-white/8 pt-4">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => stepBy(-1)}
             aria-label="Rotate cylinder to previous project"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#080d1a] px-3.5 py-2 font-mono text-xs tracking-[0.14em] text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-2 font-mono text-xs tracking-[0.14em] text-slate-100 transition-colors hover:border-sky-300/50 hover:bg-white/[0.09]"
           >
             <ChevronLeft className="h-4 w-4" />
             <span>PREV</span>
@@ -477,7 +539,7 @@ export function CylindricalCarousel({
             type="button"
             onClick={() => stepBy(1)}
             aria-label="Rotate cylinder to next project"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#080d1a] px-3.5 py-2 font-mono text-xs tracking-[0.14em] text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-2 font-mono text-xs tracking-[0.14em] text-slate-100 transition-colors hover:border-sky-300/50 hover:bg-white/[0.09]"
           >
             <span>NEXT</span>
             <ChevronRight className="h-4 w-4" />
@@ -493,12 +555,15 @@ export function CylindricalCarousel({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => onSelectIndex(idx, true)}
+                onClick={() => {
+                  triggerScatter();
+                  onSelectIndex(idx, true);
+                }}
                 className={cn(
                   'h-2.5 rounded-full transition-all',
                   active
-                    ? 'w-8 bg-cyan-400'
-                    : 'w-2.5 bg-slate-700 hover:bg-slate-500'
+                    ? 'w-8 bg-sky-300'
+                    : 'w-2.5 bg-white/20 hover:bg-white/45'
                 )}
                 aria-label={`Select ${p.title}`}
               />

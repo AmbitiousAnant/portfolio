@@ -37,11 +37,11 @@ export function HeroSection() {
     if (reducedMotion || alreadySeen) return;
 
     const startTimer = window.setTimeout(() => setWarpBoost(true), 0);
-    const warpTimer = window.setTimeout(() => setWarpBoost(false), 900);
+    const warpTimer = window.setTimeout(() => setWarpBoost(false), 680);
     const completeTimer = window.setTimeout(() => {
       setIntroFinished(true);
       window.sessionStorage.setItem('at-portfolio-intro', '1');
-    }, 1150);
+    }, 860);
 
     return () => {
       window.clearTimeout(startTimer);
@@ -66,13 +66,13 @@ export function HeroSection() {
     >
       <HyperspaceBackdrop warpBoost={warpBoost} heroRef={heroRef} />
 
-      {/* Subtle Initial Dark Veil with Instant Skip */}
+      {/* Fast Non-Blocking Reveal Veil */}
       {!introComplete ? (
         <motion.div
-          initial={{ opacity: 0.92 }}
+          initial={{ opacity: 0.78 }}
           animate={{ opacity: 0 }}
-          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none fixed inset-0 z-30 bg-[#030508]"
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none fixed inset-0 z-30 bg-[#04050a]"
         />
       ) : null}
 
@@ -81,7 +81,7 @@ export function HeroSection() {
           <button
             type="button"
             onClick={handleSkipIntro}
-            className="rounded-full border border-cyan-400/40 bg-[#070b14]/90 px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] text-cyan-200 backdrop-blur-md transition-colors hover:border-cyan-300 hover:bg-cyan-400/15"
+            className="rounded-full border border-white/20 bg-[#080a12]/90 px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] text-slate-200 backdrop-blur-md transition-colors hover:border-sky-300/60 hover:text-white"
           >
             SKIP INTRO →
           </button>
@@ -94,20 +94,20 @@ export function HeroSection() {
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.15 }}
-          className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/70 pb-4"
+          transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : 0.1 }}
+          className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4"
         >
-          <div className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.22em] text-cyan-300 uppercase">
+          <div className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.22em] text-sky-300 uppercase">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-300" />
             </span>
             <span>{HERO_COPY.label}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] tracking-[0.16em] text-slate-400">
+          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] tracking-[0.16em] text-[#8e9ab2]">
             <span>{IDENTITY.coordinates}</span>
-            <span className="hidden text-slate-700 sm:inline">|</span>
+            <span className="hidden text-white/20 sm:inline">|</span>
             <span>{IDENTITY.location.toUpperCase()}</span>
           </div>
         </motion.div>
@@ -118,22 +118,22 @@ export function HeroSection() {
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.2 }}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-[#070b14]/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-slate-300 backdrop-blur-sm"
+              transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.15 }}
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#cbd5e1] backdrop-blur-md"
             >
-              <Terminal className="h-3.5 w-3.5 text-cyan-400" />
+              <Terminal className="h-3.5 w-3.5 text-sky-300" />
               <span>{HERO_COPY.availabilityBadge}</span>
             </motion.div>
 
             {/* Masked Display Heading */}
-            <h1 className="font-display text-5xl font-bold tracking-[-0.04em] text-slate-50 sm:text-7xl lg:text-[6.1rem] lg:leading-[0.94]">
+            <h1 className="font-display text-5xl font-bold tracking-[-0.04em] text-white sm:text-7xl lg:text-[6.2rem] lg:leading-[0.93]">
               <span className="block overflow-hidden">
                 <motion.span
                   initial={reducedMotion ? false : { y: '105%', opacity: 0 }}
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{
-                    duration: reducedMotion ? 0 : 0.72,
-                    delay: reducedMotion ? 0 : 0.25,
+                    duration: reducedMotion ? 0 : 0.68,
+                    delay: reducedMotion ? 0 : 0.18,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="block"
@@ -146,11 +146,11 @@ export function HeroSection() {
                   initial={reducedMotion ? false : { y: '105%', opacity: 0 }}
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{
-                    duration: reducedMotion ? 0 : 0.72,
-                    delay: reducedMotion ? 0 : 0.36,
+                    duration: reducedMotion ? 0 : 0.68,
+                    delay: reducedMotion ? 0 : 0.28,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="block bg-gradient-to-r from-slate-50 via-sky-200 to-cyan-300 bg-clip-text text-transparent"
+                  className="block bg-gradient-to-r from-white via-sky-200 to-violet-300 bg-clip-text text-transparent"
                 >
                   {IDENTITY.lastName}
                 </motion.span>
@@ -161,36 +161,36 @@ export function HeroSection() {
               initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: reducedMotion ? 0 : 0.6,
-                delay: reducedMotion ? 0 : 0.5,
+                duration: reducedMotion ? 0 : 0.55,
+                delay: reducedMotion ? 0 : 0.4,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="mt-6 font-display text-xl font-medium tracking-tight text-slate-200 sm:text-2xl lg:text-[1.65rem]"
+              className="mt-6 font-display text-xl font-medium tracking-tight text-slate-100 sm:text-2xl lg:text-[1.65rem]"
             >
               {HERO_COPY.supportingHeadline}{' '}
-              <span className="text-cyan-300/95">{HERO_COPY.supportingSubheadline}</span>
+              <span className="text-sky-300">{HERO_COPY.supportingSubheadline}</span>
             </motion.p>
 
             <motion.p
               initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: reducedMotion ? 0 : 0.6,
-                delay: reducedMotion ? 0 : 0.58,
+                duration: reducedMotion ? 0 : 0.55,
+                delay: reducedMotion ? 0 : 0.48,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300/90 sm:text-lg"
+              className="mt-4 max-w-2xl text-base leading-relaxed text-[#b2bdd1] sm:text-lg"
             >
               {HERO_COPY.description}
             </motion.p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary Starlight White CTA & Specular Glass Secondary CTA */}
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: reducedMotion ? 0 : 0.6,
-                delay: reducedMotion ? 0 : 0.68,
+                duration: reducedMotion ? 0 : 0.55,
+                delay: reducedMotion ? 0 : 0.56,
               }}
               className="mt-8 flex flex-wrap items-center gap-4"
             >
@@ -200,7 +200,7 @@ export function HeroSection() {
                   onMouseEnter={() => !reducedMotion && setWarpBoost(true)}
                   onMouseLeave={() => setWarpBoost(false)}
                   onClick={(e) => navigateTo('projects', e.currentTarget)}
-                  className="group inline-flex items-center gap-3 rounded-xl border border-cyan-300/50 bg-cyan-400 px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#030508] uppercase shadow-[0_0_32px_-8px_rgba(34,211,238,0.75)] transition-all hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                  className="group inline-flex items-center gap-3 rounded-xl bg-white px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#04050a] uppercase shadow-[0_0_34px_-8px_rgba(125,211,252,0.55)] transition-all hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
                 >
                   <span>{HERO_COPY.primaryCta}</span>
                   <Compass className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
@@ -212,11 +212,11 @@ export function HeroSection() {
                   href={IDENTITY.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-slate-700/80 bg-[#070b14]/85 px-6 py-3.5 font-mono text-xs font-medium tracking-[0.18em] text-slate-100 uppercase backdrop-blur-md transition-colors hover:border-cyan-400/50 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.05] px-6 py-3.5 font-mono text-xs font-medium tracking-[0.18em] text-white uppercase backdrop-blur-md transition-colors hover:border-sky-300/50 hover:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
                 >
-                  <GitHubIcon className="h-4 w-4 text-cyan-300" />
+                  <GitHubIcon className="h-4 w-4 text-sky-300" />
                   <span>{HERO_COPY.secondaryCta}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#8e9ab2]" />
                 </a>
               </MagneticWrapper>
             </motion.div>
@@ -227,45 +227,45 @@ export function HeroSection() {
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: reducedMotion ? 0 : 0.65,
-              delay: reducedMotion ? 0 : 0.72,
+              duration: reducedMotion ? 0 : 0.6,
+              delay: reducedMotion ? 0 : 0.6,
             }}
             className="lg:col-span-4"
           >
-            <div className="lab-panel rounded-2xl p-5 backdrop-blur-md">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3 font-mono text-[11px] tracking-[0.18em] text-slate-400 uppercase">
+            <div className="lab-panel rounded-2xl p-5">
+              <div className="flex items-center justify-between border-b border-white/8 pb-3 font-mono text-[11px] tracking-[0.18em] text-[#8e9ab2] uppercase">
                 <span>SYS.NODE // 01</span>
-                <span className="text-cyan-300">ACTIVE FOCUS</span>
+                <span className="text-sky-300">ACTIVE FOCUS</span>
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-slate-200">
                 {HERO_COPY.statusLine}
               </p>
 
-              <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-slate-800/80 pt-4 font-mono text-xs">
+              <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-white/8 pt-4 font-mono text-xs">
                 <div>
-                  <dt className="text-[10px] tracking-[0.16em] text-slate-500 uppercase">
+                  <dt className="text-[10px] tracking-[0.16em] text-[#727e96] uppercase">
                     Discipline
                   </dt>
-                  <dd className="mt-1 text-slate-200">AI / Python / Agents</dd>
+                  <dd className="mt-1 text-slate-100">AI / Python / Agents</dd>
                 </div>
                 <div>
-                  <dt className="text-[10px] tracking-[0.16em] text-slate-500 uppercase">
+                  <dt className="text-[10px] tracking-[0.16em] text-[#727e96] uppercase">
                     Education
                   </dt>
-                  <dd className="mt-1 text-slate-200">
+                  <dd className="mt-1 text-slate-100">
                     CSE (DS) · CGPA {IDENTITY.education.cgpa}
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-800/80 pt-4">
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-white/8 pt-4">
                 {['SENTINEL V4', 'PRINT STUDIO', 'TRINETRA'].map((proj, idx) => (
                   <button
                     key={proj}
                     type="button"
                     onClick={(e) => navigateTo('projects', e.currentTarget)}
-                    className="rounded-lg border border-slate-800 bg-slate-900/70 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-slate-300 transition-colors hover:border-cyan-400/45 hover:text-cyan-200"
+                    className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-slate-200 transition-colors hover:border-sky-300/45 hover:bg-sky-300/10"
                   >
                     0{idx + 1} · {proj}
                   </button>
@@ -280,22 +280,22 @@ export function HeroSection() {
       <motion.div
         initial={reducedMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.85 }}
+        transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.72 }}
         className="relative z-10 mx-auto mt-10 flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         <button
           type="button"
           onClick={(e) => navigateTo('about', e.currentTarget)}
-          className="group inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-slate-400 uppercase transition-colors hover:text-cyan-300"
+          className="group inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-[#9aa6be] uppercase transition-colors hover:text-white"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-700/80 bg-[#070b14]/80 transition-colors group-hover:border-cyan-400/50">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] transition-colors group-hover:border-sky-300/50">
             <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
           </span>
-          <span>SCROLL OR SELECT A NODE TO ROUTE</span>
+          <span>SCROLL FREELY OR SELECT A NODE TO ROUTE</span>
         </button>
 
-        <div className="hidden font-mono text-[11px] tracking-[0.18em] text-slate-500 sm:block">
-          SCROLL-LINKED · WEBGL HYPERSPACE
+        <div className="hidden font-mono text-[11px] tracking-[0.18em] text-[#727e96] sm:block">
+          WEBGL HYPERSPACE · INTERACTIVE
         </div>
       </motion.div>
     </section>

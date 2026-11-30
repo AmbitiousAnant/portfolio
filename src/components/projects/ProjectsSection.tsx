@@ -28,17 +28,16 @@ export function ProjectsSection() {
     <section
       id="projects"
       className={cn(
-        'relative border-t border-slate-800/70 bg-[#030508] py-24 sm:py-32',
+        'relative border-t border-white/8 bg-[#04050a] py-24 sm:py-32',
         pulsingSection === 'projects' && 'section-route-pulse'
       )}
     >
-      {/* Subtle radial atmosphere */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 24%, rgba(34, 211, 238, 0.08) 0%, rgba(139, 92, 246, 0.05) 35%, transparent 70%)',
+            'radial-gradient(circle at 50% 22%, rgba(125, 211, 252, 0.08) 0%, rgba(139, 92, 246, 0.06) 36%, transparent 70%)',
         }}
       />
 
@@ -46,9 +45,9 @@ export function ProjectsSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
             index="02"
-            eyebrow="SIGNATURE WORK · 3D ORBITAL STAGE"
+            eyebrow="SIGNATURE WORK · 3D SCATTER CYLINDER"
             title="ENGINEERED SYSTEMS & PRODUCTS"
-            description="Rotate the 3D cylinder or select any node directly to inspect architecture, verified repositories, live deployments, and honest evaluation boundaries."
+            description="Drag or rotate the 3D scatter cylinder to explore architecture, verified GitHub repositories, live deployments, and honest evaluation boundaries."
           />
 
           {/* Recruiter Direct Project Selector Pills */}
@@ -63,8 +62,8 @@ export function ProjectsSection() {
                   className={cn(
                     'rounded-xl border px-3.5 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-all',
                     isSelected
-                      ? 'border-cyan-400/55 bg-cyan-400/15 text-cyan-200'
-                      : 'border-slate-800 bg-[#070b14] text-slate-400 hover:border-slate-600 hover:text-slate-100'
+                      ? 'border-sky-300/50 bg-white text-[#04050a] font-semibold'
+                      : 'border-white/10 bg-white/[0.04] text-[#a1acc2] hover:border-white/25 hover:text-white'
                   )}
                 >
                   {project.number} · {project.title}
@@ -74,7 +73,7 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Immediate Recruiter Quick-Access Bar (Zero Friction to GitHub / Live Demos) */}
+        {/* Immediate Recruiter Quick-Access Bar */}
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PROJECTS.map((proj, idx) => {
             const active = idx === activeIndex;
@@ -84,8 +83,8 @@ export function ProjectsSection() {
                 className={cn(
                   'flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition-colors',
                   active
-                    ? 'border-cyan-400/40 bg-cyan-400/10'
-                    : 'border-slate-800/80 bg-[#070b14]/80'
+                    ? 'border-sky-300/40 bg-sky-300/[0.08]'
+                    : 'border-white/8 bg-[#080a12]/90'
                 )}
               >
                 <button
@@ -93,10 +92,10 @@ export function ProjectsSection() {
                   onClick={() => handleSelectIndex(idx, true)}
                   className="min-w-0 text-left"
                 >
-                  <div className="font-mono text-[10px] tracking-[0.14em] text-cyan-300">
+                  <div className="font-mono text-[10px] tracking-[0.14em] text-sky-300">
                     {`${proj.number} // ${proj.status}`}
                   </div>
-                  <div className="truncate font-display text-sm font-semibold text-slate-100">
+                  <div className="truncate font-display text-sm font-semibold text-white">
                     {proj.title}
                   </div>
                 </button>
@@ -106,7 +105,7 @@ export function ProjectsSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${proj.title} GitHub`}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900 text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-slate-200 transition-colors hover:border-sky-300/50 hover:text-white"
                   >
                     <GitHubIcon className="h-3.5 w-3.5" />
                   </a>
@@ -116,7 +115,7 @@ export function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${proj.title} Live Demo`}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-400/35 bg-cyan-400/10 text-cyan-300 transition-colors hover:bg-cyan-400/20"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-sky-300/35 bg-sky-300/10 text-sky-200 transition-colors hover:bg-sky-300/20"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
@@ -127,7 +126,7 @@ export function ProjectsSection() {
           })}
         </div>
 
-        {/* 3D Cylindrical Carousel */}
+        {/* 3D Scatter Cylinder Carousel */}
         <div className="mt-8">
           <CylindricalCarousel
             projects={PROJECTS}

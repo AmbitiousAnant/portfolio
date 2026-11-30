@@ -200,8 +200,8 @@ function HyperspaceTunnel({ warpBoost, isCompact, paused }: HyperspaceSceneProps
 
   return (
     <>
-      <color attach="background" args={['#030508']} />
-      <fog attach="fog" args={['#030508', 22, 128]} />
+      <color attach="background" args={['#04050a']} />
+      <fog attach="fog" args={['#04050a', 24, 132]} />
 
       <ambientLight intensity={0.4} />
       <pointLight position={[0, 0, -45]} intensity={2.4} color="#22d3ee" distance={110} />

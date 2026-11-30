@@ -37,21 +37,21 @@ export function SectionHeader({
     >
       <div
         className={cn(
-          'mb-4 inline-flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-cyan-300/90 uppercase',
+          'mb-4 inline-flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-sky-300 uppercase',
           align === 'center' && 'justify-center'
         )}
       >
-        <span className="inline-flex h-5 items-center rounded border border-cyan-400/30 bg-cyan-400/10 px-2 text-[11px] text-cyan-300">
+        <span className="inline-flex h-5 items-center rounded border border-sky-300/35 bg-sky-300/10 px-2 text-[11px] text-sky-200">
           {index}
         </span>
-        <span className="h-px w-6 bg-cyan-400/40" aria-hidden="true" />
+        <span className="h-px w-6 bg-sky-300/40" aria-hidden="true" />
         <span>{eyebrow}</span>
       </div>
-      <h2 className="font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+      <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-[#a1acc2] sm:text-lg">
           {description}
         </p>
       ) : null}

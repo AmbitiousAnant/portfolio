@@ -10,10 +10,10 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon } from '@/components/shared/BrandIcons';
 import { CONTACT_COPY, IDENTITY, NAV_ITEMS } from '@/data/portfolio';
 import { useReducedMotionPreference } from '@/hooks/useViewportAndMotion';
 import { usePortfolioNavigation } from '@/components/navigation/NavigationContext';
+import { GitHubIcon, LinkedInIcon } from '@/components/shared/BrandIcons';
 import { MagneticWrapper } from '@/components/shared/MagneticButton';
 import { cn } from '@/lib/utils';
 
@@ -28,7 +28,6 @@ export function ContactSection() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback copy if clipboard API is unavailable
       const textarea = document.createElement('textarea');
       textarea.value = IDENTITY.email;
       textarea.style.position = 'fixed';
@@ -46,20 +45,19 @@ export function ContactSection() {
     <section
       id="contact"
       className={cn(
-        'relative overflow-hidden border-t border-slate-800/70 bg-[#030508] pt-24 pb-12 sm:pt-32',
+        'relative overflow-hidden border-t border-white/8 bg-[#04050a] pt-24 pb-12 sm:pt-32',
         pulsingSection === 'contact' && 'section-route-pulse'
       )}
     >
-      {/* Subtle atmospheric glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 25%, rgba(34, 211, 238, 0.12) 0%, rgba(139, 92, 246, 0.08) 38%, transparent 70%)',
+            'radial-gradient(circle at 50% 25%, rgba(125, 211, 252, 0.1) 0%, rgba(139, 92, 246, 0.08) 38%, transparent 70%)',
         }}
       />
-      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-35" />
+      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-25" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -70,44 +68,42 @@ export function ContactSection() {
           className="lab-panel overflow-hidden rounded-3xl p-8 sm:p-12 lg:p-14"
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            {/* Left Heading & Message */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-cyan-300 uppercase">
-                <span className="inline-flex h-5 items-center rounded border border-cyan-400/30 bg-cyan-400/10 px-2 text-[11px]">
+              <div className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-sky-300 uppercase">
+                <span className="inline-flex h-5 items-center rounded border border-sky-300/30 bg-sky-300/10 px-2 text-[11px]">
                   06
                 </span>
                 <span>DIRECT CONNECTION</span>
               </div>
 
-              <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-5xl lg:leading-[1.06]">
+              <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.06]">
                 {CONTACT_COPY.heading}
               </h2>
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#b2bdd1] sm:text-lg">
                 {CONTACT_COPY.description}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3 font-mono text-xs text-slate-400">
-                <span className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-[#060a14] px-3.5 py-2 text-slate-300">
-                  <MapPin className="h-3.5 w-3.5 text-cyan-300" />
+              <div className="mt-7 flex flex-wrap items-center gap-3 font-mono text-xs text-[#8e9ab2]">
+                <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#05070e] px-3.5 py-2 text-slate-200">
+                  <MapPin className="h-3.5 w-3.5 text-sky-300" />
                   {IDENTITY.location}
                 </span>
-                <span className="rounded-xl border border-slate-800 bg-[#060a14] px-3.5 py-2 text-slate-300">
+                <span className="rounded-xl border border-white/10 bg-[#05070e] px-3.5 py-2 text-slate-200">
                   {IDENTITY.education.institution} · {IDENTITY.education.period}
                 </span>
               </div>
             </div>
 
-            {/* Right Interactive Contact Card */}
             <div className="space-y-4 lg:col-span-5">
-              <div className="rounded-2xl border border-slate-800/90 bg-[#060a14]/90 p-6">
-                <div className="font-mono text-[11px] tracking-[0.18em] text-slate-400 uppercase">
+              <div className="rounded-2xl border border-white/10 bg-[#05070e]/95 p-6">
+                <div className="font-mono text-[11px] tracking-[0.18em] text-[#8e9ab2] uppercase">
                   PRIMARY EMAIL
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
                   <a
                     href={`mailto:${IDENTITY.email}`}
-                    className="font-mono text-sm font-medium break-all text-cyan-300 transition-colors hover:text-cyan-200 sm:text-base"
+                    className="font-mono text-sm font-medium break-all text-sky-300 transition-colors hover:text-sky-200 sm:text-base"
                   >
                     {IDENTITY.email}
                   </a>
@@ -118,7 +114,7 @@ export function ContactSection() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/15 px-4 py-2.5 font-mono text-xs font-medium tracking-[0.14em] text-cyan-200 uppercase transition-colors hover:bg-cyan-400/25"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 font-mono text-xs font-medium tracking-[0.14em] text-white uppercase transition-colors hover:border-sky-300/45 hover:bg-white/[0.1]"
                     >
                       {copied ? (
                         <>
@@ -127,7 +123,7 @@ export function ContactSection() {
                         </>
                       ) : (
                         <>
-                          <Copy className="h-4 w-4" />
+                          <Copy className="h-4 w-4 text-sky-300" />
                           <span>Copy Email</span>
                         </>
                       )}
@@ -137,7 +133,7 @@ export function ContactSection() {
                   <MagneticWrapper>
                     <a
                       href={`mailto:${IDENTITY.email}`}
-                      className="inline-flex items-center gap-2 rounded-xl border border-cyan-300/40 bg-cyan-400 px-4 py-2.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#030508] uppercase transition-colors hover:bg-cyan-300"
+                      className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#04050a] uppercase transition-colors hover:bg-sky-100"
                     >
                       <Mail className="h-4 w-4" />
                       <span>Send Email</span>
@@ -154,17 +150,17 @@ export function ContactSection() {
                   className="lab-panel lab-panel-interactive flex items-center justify-between rounded-2xl p-4"
                 >
                   <div className="flex items-center gap-3">
-                    <GitHubIcon className="h-5 w-5 text-cyan-300" />
+                    <GitHubIcon className="h-5 w-5 text-sky-300" />
                     <div>
-                      <div className="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">
+                      <div className="font-mono text-[10px] tracking-[0.16em] text-[#8e9ab2] uppercase">
                         GitHub
                       </div>
-                      <div className="font-mono text-xs text-slate-100">
+                      <div className="font-mono text-xs text-white">
                         @AmbitiousAnant
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400" />
+                  <ArrowUpRight className="h-4 w-4 text-[#8e9ab2]" />
                 </a>
 
                 <a
@@ -174,17 +170,17 @@ export function ContactSection() {
                   className="lab-panel lab-panel-interactive flex items-center justify-between rounded-2xl p-4"
                 >
                   <div className="flex items-center gap-3">
-                    <LinkedInIcon className="h-5 w-5 text-sky-300" />
+                    <LinkedInIcon className="h-5 w-5 text-violet-300" />
                     <div>
-                      <div className="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">
+                      <div className="font-mono text-[10px] tracking-[0.16em] text-[#8e9ab2] uppercase">
                         LinkedIn
                       </div>
-                      <div className="font-mono text-xs text-slate-100">
+                      <div className="font-mono text-xs text-white">
                         anant-thakkur
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400" />
+                  <ArrowUpRight className="h-4 w-4 text-[#8e9ab2]" />
                 </a>
               </div>
             </div>
@@ -192,12 +188,12 @@ export function ContactSection() {
         </motion.div>
 
         {/* Footer */}
-        <footer className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-slate-800/80 pt-8 sm:flex-row sm:items-center">
+        <footer className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-white/8 pt-8 sm:flex-row sm:items-center">
           <div>
-            <p className="font-display text-sm font-medium text-slate-200">
+            <p className="font-display text-sm font-medium text-white">
               {CONTACT_COPY.footerCredit}
             </p>
-            <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-slate-500">
+            <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-[#727e96]">
               {IDENTITY.headline} · {IDENTITY.location}
             </p>
           </div>
@@ -212,7 +208,7 @@ export function ContactSection() {
                     e.preventDefault();
                     navigateTo(item.id, e.currentTarget);
                   }}
-                  className="font-mono text-[11px] tracking-[0.14em] text-slate-400 transition-colors hover:text-cyan-300"
+                  className="font-mono text-[11px] tracking-[0.14em] text-[#8e9ab2] transition-colors hover:text-sky-300"
                 >
                   {item.label}
                 </a>
@@ -222,7 +218,7 @@ export function ContactSection() {
             <button
               type="button"
               onClick={(e) => navigateTo('home', e.currentTarget)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#070b14] px-3.5 py-2 font-mono text-[11px] tracking-[0.16em] text-slate-200 uppercase transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 font-mono text-[11px] tracking-[0.16em] text-slate-100 uppercase transition-colors hover:border-sky-300/45 hover:text-white"
             >
               <span>Back to Top</span>
               <ArrowUp className="h-3.5 w-3.5" />

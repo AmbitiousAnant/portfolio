@@ -20,11 +20,11 @@ export function AboutSection() {
     <section
       id="about"
       className={cn(
-        'relative border-t border-slate-800/70 bg-[#04070e] py-24 sm:py-32',
+        'relative border-t border-white/8 bg-[#060811] py-24 sm:py-32',
         pulsingSection === 'about' && 'section-route-pulse'
       )}
     >
-      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-35" />
+      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-30" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -34,7 +34,7 @@ export function AboutSection() {
         />
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Bio Narrative + Education + Node Schematic */}
+          {/* Left Bio Narrative + Education */}
           <div className="space-y-8 lg:col-span-5">
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
@@ -43,7 +43,7 @@ export function AboutSection() {
               transition={{ duration: 0.55 }}
               className="lab-panel rounded-2xl p-6 sm:p-8"
             >
-              <div className="space-y-4 text-base leading-relaxed text-slate-300">
+              <div className="space-y-4 text-base leading-relaxed text-[#cbd5e1]">
                 {ABOUT_CONTENT.paragraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -58,40 +58,40 @@ export function AboutSection() {
               transition={{ duration: 0.55, delay: reducedMotion ? 0 : 0.08 }}
               className="lab-panel relative overflow-hidden rounded-2xl p-6"
             >
-              <div className="absolute top-0 right-0 h-28 w-28 translate-x-8 -translate-y-8 rounded-full bg-cyan-400/10 blur-2xl" />
+              <div className="absolute top-0 right-0 h-28 w-28 translate-x-8 -translate-y-8 rounded-full bg-sky-300/12 blur-2xl" />
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-300/30 bg-sky-300/10 text-sky-300">
                     <GraduationCap className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-cyan-300 uppercase">
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-sky-300 uppercase">
                       ACADEMIC FOUNDATION
                     </span>
-                    <h3 className="font-display text-lg font-semibold text-slate-100">
+                    <h3 className="font-display text-lg font-semibold text-white">
                       {IDENTITY.education.institution}
                     </h3>
                   </div>
                 </div>
-                <span className="rounded-lg border border-slate-700/70 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">
+                <span className="rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-slate-200">
                   {IDENTITY.education.period}
                 </span>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/80 pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/8 pt-4">
                 <div>
-                  <div className="text-sm font-medium text-slate-200">
+                  <div className="text-sm font-medium text-slate-100">
                     {IDENTITY.education.shortDegree}
                   </div>
-                  <div className="mt-0.5 font-mono text-xs text-slate-400">
+                  <div className="mt-0.5 font-mono text-xs text-[#8e9ab2]">
                     {IDENTITY.education.city}, India
                   </div>
                 </div>
-                <div className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-2 text-right">
-                  <div className="font-mono text-[10px] tracking-[0.18em] text-cyan-300 uppercase">
+                <div className="rounded-xl border border-sky-300/30 bg-sky-300/10 px-3.5 py-2 text-right">
+                  <div className="font-mono text-[10px] tracking-[0.18em] text-sky-300 uppercase">
                     CGPA
                   </div>
-                  <div className="font-display text-lg font-bold text-slate-50">
+                  <div className="font-display text-lg font-bold text-white">
                     {IDENTITY.education.cgpa}
                   </div>
                 </div>
@@ -99,7 +99,7 @@ export function AboutSection() {
             </motion.div>
           </div>
 
-          {/* Right Capability Panels + Connected Architecture Schematic */}
+          {/* Right Capability Panels + Connected Topology */}
           <div className="space-y-6 lg:col-span-7">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {ABOUT_CONTENT.capabilities.map((cap, idx) => {
@@ -119,38 +119,38 @@ export function AboutSection() {
                     onFocus={() => setHoveredIndex(idx)}
                     tabIndex={0}
                     className={cn(
-                      'lab-panel lab-panel-interactive group cursor-default rounded-2xl p-6 focus-visible:outline-2 focus-visible:outline-cyan-400',
-                      isActive && 'border-cyan-400/40'
+                      'lab-panel lab-panel-interactive group cursor-default rounded-2xl p-6 focus-visible:outline-2 focus-visible:outline-sky-300',
+                      isActive && 'border-sky-300/40'
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs tracking-[0.2em] text-cyan-300">
+                      <span className="font-mono text-xs tracking-[0.2em] text-sky-300">
                         {cap.code}
                       </span>
                       <div
                         className={cn(
                           'flex h-9 w-9 items-center justify-center rounded-xl border transition-colors',
                           isActive
-                            ? 'border-cyan-400/45 bg-cyan-400/15 text-cyan-300'
-                            : 'border-slate-700/70 bg-slate-900/70 text-slate-400'
+                            ? 'border-sky-300/45 bg-sky-300/15 text-sky-200'
+                            : 'border-white/12 bg-white/[0.04] text-[#8e9ab2]'
                         )}
                       >
                         <Icon className="h-4 w-4" />
                       </div>
                     </div>
 
-                    <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-slate-100">
+                    <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-white">
                       {cap.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    <p className="mt-2 text-sm leading-relaxed text-[#a1acc2]">
                       {cap.summary}
                     </p>
 
-                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-3">
+                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/8 pt-3">
                       {cap.modules.map((mod) => (
                         <span
                           key={mod}
-                          className="rounded-md border border-slate-800 bg-[#070b14] px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                          className="rounded-md border border-white/10 bg-[#04050a]/80 px-2 py-0.5 font-mono text-[11px] text-slate-200"
                         >
                           {mod}
                         </span>
@@ -170,10 +170,10 @@ export function AboutSection() {
               className="lab-panel rounded-2xl p-5 sm:p-6"
             >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-slate-400 uppercase">
+                <span className="font-mono text-[11px] tracking-[0.2em] text-[#8e9ab2] uppercase">
                   SYSTEM TOPOLOGY // FULL-STACK AI FLOW
                 </span>
-                <span className="font-mono text-[11px] text-cyan-300">
+                <span className="font-mono text-[11px] text-sky-300">
                   ACTIVE NODE: {ABOUT_CONTENT.capabilities[hoveredIndex]?.code} —{' '}
                   {ABOUT_CONTENT.capabilities[hoveredIndex]?.title}
                 </span>
@@ -187,19 +187,18 @@ export function AboutSection() {
               >
                 <defs>
                   <linearGradient id="aboutPipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#22d3ee" />
-                    <stop offset="50%" stopColor="#93c5fd" />
-                    <stop offset="100%" stopColor="#8b5cf6" />
+                    <stop offset="0%" stopColor="#7dd3fc" />
+                    <stop offset="50%" stopColor="#22d3ee" />
+                    <stop offset="100%" stopColor="#a78bfa" />
                   </linearGradient>
                 </defs>
 
-                {/* Connecting Bus */}
                 <line
                   x1="90"
                   y1="52"
                   x2="670"
                   y2="52"
-                  stroke="rgba(148, 163, 184, 0.22)"
+                  stroke="rgba(255, 255, 255, 0.14)"
                   strokeWidth="2"
                   strokeDasharray="5 5"
                 />
@@ -225,15 +224,15 @@ export function AboutSection() {
                         cx={cx}
                         cy="52"
                         r={active ? 22 : 16}
-                        fill={active ? 'rgba(34, 211, 238, 0.14)' : '#070b14'}
-                        stroke={active ? '#22d3ee' : 'rgba(148, 163, 184, 0.35)'}
+                        fill={active ? 'rgba(125, 211, 252, 0.14)' : '#080a12'}
+                        stroke={active ? '#7dd3fc' : 'rgba(255, 255, 255, 0.25)'}
                         strokeWidth={active ? 2 : 1.25}
                       />
                       <text
                         x={cx}
                         y="56"
                         textAnchor="middle"
-                        fill={active ? '#67e8f9' : '#94a3b8'}
+                        fill={active ? '#bae6fd' : '#a1acc2'}
                         fontSize="11"
                         fontFamily="monospace"
                         fontWeight="600"
@@ -244,7 +243,7 @@ export function AboutSection() {
                         x={cx}
                         y="98"
                         textAnchor="middle"
-                        fill={active ? '#f8fafc' : '#94a3b8'}
+                        fill={active ? '#ffffff' : '#8e9ab2'}
                         fontSize="11"
                         fontFamily="monospace"
                         letterSpacing="0.08em"

@@ -37,47 +37,47 @@ class CanvasErrorBoundary extends Component<
 
 function HyperspaceStaticFallback() {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#030508]">
+    <div className="relative h-full w-full overflow-hidden bg-[#04050a]">
       <div
         className="fallback-warp-glow absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 62% 46%, rgba(34, 211, 238, 0.16) 0%, rgba(139, 92, 246, 0.1) 28%, rgba(7, 11, 20, 0.88) 58%, #030508 88%)',
+            'radial-gradient(circle at 64% 44%, rgba(125, 211, 252, 0.22) 0%, rgba(139, 92, 246, 0.14) 26%, rgba(8, 10, 18, 0.9) 58%, #04050a 88%)',
         }}
       />
       <svg
         viewBox="0 0 1200 800"
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full opacity-55"
+        className="absolute inset-0 h-full w-full opacity-60"
         aria-hidden="true"
       >
         <defs>
-          <radialGradient id="vanishingGlow" cx="62%" cy="46%" r="55%">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.35" />
-            <stop offset="45%" stopColor="#8b5cf6" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#030508" stopOpacity="0" />
+          <radialGradient id="vanishingGlow" cx="64%" cy="44%" r="55%">
+            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.4" />
+            <stop offset="45%" stopColor="#8b5cf6" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#04050a" stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="1200" height="800" fill="url(#vanishingGlow)" />
-        {[120, 210, 320, 460].map((r, i) => (
+        {[110, 200, 310, 450].map((r, i) => (
           <circle
             key={r}
-            cx="744"
-            cy="368"
+            cx="768"
+            cy="352"
             r={r}
             fill="none"
-            stroke={i % 2 === 0 ? '#22d3ee' : '#8b5cf6'}
-            strokeOpacity={0.14 - i * 0.02}
+            stroke={i % 2 === 0 ? '#7dd3fc' : '#a78bfa'}
+            strokeOpacity={0.16 - i * 0.025}
             strokeWidth="1"
             strokeDasharray="6 10"
           />
         ))}
-        {Array.from({ length: 42 }).map((_, idx) => {
-          const angle = (idx / 42) * Math.PI * 2;
-          const x1 = 744 + Math.cos(angle) * 90;
-          const y1 = 368 + Math.sin(angle) * 90;
-          const x2 = 744 + Math.cos(angle) * 680;
-          const y2 = 368 + Math.sin(angle) * 680;
+        {Array.from({ length: 48 }).map((_, idx) => {
+          const angle = (idx / 48) * Math.PI * 2;
+          const x1 = 768 + Math.cos(angle) * 80;
+          const y1 = 352 + Math.sin(angle) * 80;
+          const x2 = 768 + Math.cos(angle) * 720;
+          const y2 = 352 + Math.sin(angle) * 720;
           return (
             <line
               key={idx}
@@ -85,8 +85,8 @@ function HyperspaceStaticFallback() {
               y1={y1}
               x2={x2}
               y2={y2}
-              stroke={idx % 3 === 0 ? '#8b5cf6' : '#22d3ee'}
-              strokeOpacity="0.11"
+              stroke={idx % 3 === 0 ? '#a78bfa' : '#7dd3fc'}
+              strokeOpacity="0.14"
               strokeWidth="1"
             />
           );
@@ -142,15 +142,15 @@ export function HyperspaceBackdrop({
         <HyperspaceStaticFallback />
       )}
 
-      {/* Atmospheric contrast scrim keeping foreground typography ultra-crisp */}
+      {/* Volumetric central glow + directional readability vignette keeping 3D tunnel visible */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 68% 42%, transparent 0%, rgba(3, 5, 8, 0.48) 54%, rgba(3, 5, 8, 0.92) 100%), linear-gradient(180deg, rgba(3, 5, 8, 0.45) 0%, rgba(3, 5, 8, 0.18) 45%, #030508 100%)',
+            'radial-gradient(circle at 64% 44%, rgba(125, 211, 252, 0.09) 0%, rgba(139, 92, 246, 0.05) 30%, rgba(4, 5, 10, 0.42) 64%, rgba(4, 5, 10, 0.88) 100%), linear-gradient(90deg, rgba(4, 5, 10, 0.72) 0%, rgba(4, 5, 10, 0.34) 48%, rgba(4, 5, 10, 0.14) 100%), linear-gradient(180deg, rgba(4, 5, 10, 0.28) 0%, transparent 45%, #04050a 100%)',
         }}
       />
-      <div className="bg-lab-grid absolute inset-0 opacity-45" />
+      <div className="bg-lab-grid absolute inset-0 opacity-25" />
     </div>
   );
 }

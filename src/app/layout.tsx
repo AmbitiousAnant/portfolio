@@ -98,7 +98,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#030508] text-slate-50 antialiased selection:bg-cyan-400/25 selection:text-slate-50">
+      <body className="bg-[#04050a] text-slate-50 antialiased selection:bg-sky-300/25 selection:text-white">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#030508]"

@@ -18,7 +18,7 @@ export function ProjectVisualMockup({
     return (
       <div
         className={cn(
-          'relative overflow-hidden rounded-xl border border-cyan-400/20 bg-[#050914] p-3.5',
+          'relative overflow-hidden rounded-xl border border-sky-300/20 bg-[#05070e] p-3.5',
           className
         )}
       >
