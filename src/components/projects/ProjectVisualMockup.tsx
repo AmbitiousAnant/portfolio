@@ -154,8 +154,8 @@ export function ProjectVisualMockup({
         </svg>
 
         {!compact ? (
-          <div className="relative z-10 mt-2 flex items-center justify-between font-mono text-[10px] text-[#727E95]">
-            <span>STAGE 0 SYNTHETIC COVERAGE: 90%</span>
+          <div className="relative z-10 mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#727E95]">
+            <span>STAGE-0 TEST SPLIT: 90.0% · V4 CALIB: 93.8% (45/48)</span>
             <span className="text-[#B9A8FF]">FASTAPI · TFLITE · MOBILEBERT</span>
           </div>
         ) : null}
@@ -208,19 +208,19 @@ export function ProjectVisualMockup({
 
           <div className="col-span-5 rounded-lg border border-white/[0.08] bg-[#0B1020] p-2.5">
             <div className="font-mono text-[9px] tracking-[0.14em] text-[#727E95] uppercase">
-              Order Queue
+              Sample Queue (UI)
             </div>
             <div className="mt-2 space-y-1.5 font-mono text-[9px]">
               <div className="flex items-center justify-between rounded border border-white/[0.07] bg-[#10182A]/80 px-2 py-1">
-                <span className="text-[#A8B1C5]">BATCH #A1</span>
+                <span className="text-[#A8B1C5]">SAMPLE #01</span>
                 <span className="text-amber-300">Pending</span>
               </div>
               <div className="flex items-center justify-between rounded border border-white/[0.07] bg-[#10182A]/80 px-2 py-1">
-                <span className="text-[#A8B1C5]">BATCH #A2</span>
+                <span className="text-[#A8B1C5]">SAMPLE #02</span>
                 <span className="text-[#65E7F5]">Printed</span>
               </div>
               <div className="flex items-center justify-between rounded border border-white/[0.07] bg-[#10182A]/80 px-2 py-1">
-                <span className="text-[#A8B1C5]">BATCH #A3</span>
+                <span className="text-[#A8B1C5]">SAMPLE #03</span>
                 <span className="text-emerald-300">Completed</span>
               </div>
             </div>
@@ -228,9 +228,9 @@ export function ProjectVisualMockup({
         </div>
 
         {!compact ? (
-          <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] text-[#727E95]">
-            <span>SUPABASE POSTGRES + RLS</span>
-            <span className="text-[#91BFFF]">REACT · TAILWIND · VERCEL</span>
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#727E95]">
+            <span>ILLUSTRATIVE UI · CATALOG RATES FROM SRC</span>
+            <span className="text-[#91BFFF]">REACT · TAILWIND · SUPABASE</span>
           </div>
         ) : null}
       </div>

@@ -14,7 +14,13 @@ export const PROJECTS: ProjectItem[] = [
     visualType: 'sentinel',
     githubUrl: 'https://github.com/AmbitiousAnant/SENTINEL',
     liveUrl: 'https://sentinelm.netlify.app',
-    liveLabel: 'Live Preview',
+    liveLabel: 'LIVE DEMO',
+    verifiedAsset: {
+      src: '/projects/sentinel-live.png',
+      alt: 'SENTINEL V4 live deployment landing screen on Netlify',
+      caption: 'Genuine screenshot of the live public deployment (sentinelm.netlify.app) — zero private user data.',
+      label: 'Live Deployment',
+    },
     detail: {
       overview:
         'SENTINEL V4 is an ongoing Python-based edge AI and privacy-preserving decision-support architecture designed to explore proactive, local-first behavioral anomaly scoring and calibrated crisis-intake triage without cloud telemetry exposure.',
@@ -36,7 +42,7 @@ export const PROJECTS: ProjectItem[] = [
         {
           step: '03',
           label: 'Split-Conformal Gate',
-          detail: 'Disagreement damping + finite-sample uncertainty interval calibration',
+          detail: 'Disagreement damping + finite-sample uncertainty interval calibration (q = 7.50)',
         },
         {
           step: '04',
@@ -62,34 +68,35 @@ export const PROJECTS: ProjectItem[] = [
         isCollaborative: false,
         implemented: [
           'Modular Python ML pipeline spanning crisis routing, Isolation Forest anomaly scoring, and rolling-baseline analysis.',
-          'Split-conformal calibration module producing bounded prediction intervals.',
+          'Split-conformal calibration module (models/conformal_predictor.py) computing finite-sample interval width q_90 = 7.50.',
           'FastAPI scoring, alert, and dashboard endpoints (/api/scorer, /api/data, /api/alerts, /api/dashboard).',
           'Next.js web interface and Capacitor Android client wrapper with encrypted SQLCipher local storage architecture.',
         ],
         underDevelopment: [
           'Ongoing RAG grounding and guardrail integration for structured contextual responses.',
-          'Expanded real-world validation beyond initial synthetic Stage 0 testing.',
+          'Prospective real-world validation beyond synthetic cohorts and exploratory survey baselines.',
         ],
       },
       resultsAndEvaluation: {
-        headline: '90% empirical coverage against a 90% nominal target (Stage 0 Synthetic Cohort)',
+        headline:
+          'Two distinct calibration checks documented across V4 vs. Stage-0 (neither constitutes real-world clinical validation)',
         disclaimer:
-          'Important: This is a limited synthetic Stage 0 evaluation proving calibration behavior on generated data — NOT real-world clinical validation or diagnostic model accuracy.',
+          'Critical distinction: Both the Stage-0 held-out synthetic split (90.0%, n=1,200 generated records) and the SENTINEL V4 calibration-residual check (93.8%, 45/48 in-sample calibration residuals) test mathematical coverage on synthetic/calibration fixtures — NOT real-world clinical accuracy or diagnostic validity. Separately, the real Dartmouth StudentLife survey check (n=46) is purely exploratory (p=0.077, not statistically significant at p<0.05).',
         metrics: [
           {
-            label: 'Conformal Coverage',
-            value: '90.0%',
-            note: 'Observed vs. 90% nominal target on a synthetic behavioral cohort (Stage 0)',
+            label: 'Stage-0 Synthetic Split (01_conformal_validate.py)',
+            value: '90.0% Cov.',
+            note: 'Out-of-sample n=300 test split from 1,200 synthetic cohort (600 train / 300 calib / 300 test, RandomForest, alpha=0.10).',
           },
           {
-            label: 'Architecture Mode',
-            value: 'Local-First',
-            note: 'Encrypted local storage with SQLCipher and FastAPI scoring endpoints',
+            label: 'V4 Residual Check (train_and_evaluate.py)',
+            value: '93.8% (45/48)',
+            note: 'In-sample check against n=48 calibration residuals (q_90=7.50) in models/conformal_predictor.py — higher because tested on calibration residuals.',
           },
           {
-            label: 'Project Stage',
-            value: 'Ongoing R&D',
-            note: 'RAG grounding and safety guardrails actively under development',
+            label: 'StudentLife PHQ-9 Survey (Exploratory)',
+            value: 'r = -0.263',
+            note: 'Real pre-term survey responses (n=46, p=0.077). Exploratory trend only; does NOT reach statistical significance (p<0.05).',
           },
         ],
       },
@@ -100,7 +107,7 @@ export const PROJECTS: ProjectItem[] = [
     number: '02',
     title: 'PRINT STUDIO',
     category: 'FULL-STACK PRODUCT / WEB APPLICATION',
-    status: 'Live Product',
+    status: 'Live Product · Collaborative',
     statusTone: 'live',
     shortDescription:
       'A campus stationery and printing platform built to simplify stationery discovery and print-order workflows.',
@@ -108,7 +115,13 @@ export const PROJECTS: ProjectItem[] = [
     visualType: 'print-studio',
     githubUrl: 'https://github.com/AmbitiousAnant/print-project',
     liveUrl: 'https://print-ecru-ten.vercel.app',
-    liveLabel: 'Live Demo',
+    liveLabel: 'LIVE DEMO',
+    verifiedAsset: {
+      src: '/projects/print-studio-live.png',
+      alt: 'Print Studio live storefront landing screen on Vercel',
+      caption: 'Genuine screenshot of the live public Print Studio storefront (print-ecru-ten.vercel.app).',
+      label: 'Live Storefront',
+    },
     detail: {
       overview:
         'Print Studio is a deployed full-stack campus commerce and document printing web application built to streamline stationery discovery, print-job configuration, and hand-to-hand campus order fulfillment.',
@@ -120,12 +133,12 @@ export const PROJECTS: ProjectItem[] = [
         {
           step: '01',
           label: 'Storefront Discovery',
-          detail: 'Dedicated catalog routes for calculators, registers, and campus essentials',
+          detail: 'Dedicated catalog routes for calculators (from ₹850), registers (from ₹30), and essentials',
         },
         {
           step: '02',
           label: 'Print Configurator',
-          detail: 'Dynamic page/copy calculation for B&W, color, single/double-sided jobs',
+          detail: 'Dynamic page/copy pricing calculator (B&W ₹1.5/pg, Color ₹10/pg, single/double-sided)',
         },
         {
           step: '03',
@@ -155,7 +168,7 @@ export const PROJECTS: ProjectItem[] = [
       implementationAndContribution: {
         isCollaborative: true,
         attributionNote:
-          'Co-founded with Sribendu Prasad Muduli (Business & Logistics). Anant Thakkur architected and developed the React frontend, Supabase SQL schemas, ordering pipeline, and Vercel deployment.',
+          'Co-founded with Sribendu Prasad Muduli (Business & Operations). Anant Thakkur architected and developed the React storefront, dynamic print-pricing workflow, Supabase SQL schemas, and Vercel deployment.',
         implemented: [
           'Built React.js storefront routes (/print, /calculators, /registers, /cart, /track, /admin) with responsive Tailwind CSS styling.',
           'Implemented dynamic pricing logic for B&W and color printing workflows with validation and cart state.',
@@ -166,7 +179,7 @@ export const PROJECTS: ProjectItem[] = [
       resultsAndEvaluation: {
         headline: 'Serving 300+ ABESEC students (candidate-reported metric)',
         disclaimer:
-          'Usage metric reflects the candidate-reported student adoption figure on the ABES Engineering College campus.',
+          'Usage metric reflects the candidate-reported student adoption figure on the ABES Engineering College campus. Preview UI cards show catalog pricing from source routes alongside illustrative sample queue states (no real customer orders displayed).',
         metrics: [
           {
             label: 'Reported Campus Reach',
@@ -192,7 +205,7 @@ export const PROJECTS: ProjectItem[] = [
     number: '03',
     title: 'TRINETRA',
     category: 'AI CYBERSECURITY / DIGITAL FORENSICS',
-    status: '1st Place — BharatCode Build League 2026',
+    status: '1st Place · Collaborative',
     statusTone: 'award',
     shortDescription:
       'A collaborative AI cybersecurity platform integrating deterministic security checks, API workflows and AI orchestration for phishing, online fraud and synthetic media forensics.',
@@ -200,7 +213,13 @@ export const PROJECTS: ProjectItem[] = [
     visualType: 'trinetra',
     githubUrl: 'https://github.com/SRIBENDUPRASADMUDULI/Trinetra',
     liveUrl: 'https://trinetra-eight-sigma.vercel.app',
-    liveLabel: 'Live Demo',
+    liveLabel: 'LIVE DEMO',
+    verifiedAsset: {
+      src: '/projects/trinetra-live.png',
+      alt: 'TRINETRA live public cyber safety console on Vercel',
+      caption: 'Genuine screenshot of the live collaborative TRINETRA platform (trinetra-eight-sigma.vercel.app).',
+      label: 'Live Platform',
+    },
     detail: {
       overview:
         'TRINETRA (CyberShield Bharat) is a collaborative multi-module AI cybersecurity and digital forensics platform combining deterministic cryptographic verification, phishing/fraud checks, statutory reporting workflows, and stateless AI model orchestration.',
@@ -286,33 +305,39 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Research Archive',
     statusTone: 'paper',
     shortDescription:
-      'Companion research repository housing the Sentinel V1–V4 papers, reproducible Stage 0 conformal validation scripts, StudentLife PHQ-9 checks, and zero-egress audit checklists.',
+      'Companion research repository housing the Sentinel V1–V4 papers, reproducible Stage 0 conformal validation scripts, exploratory StudentLife PHQ-9 checks, and zero-egress audit checklists.',
     cardTech: ['Python', 'Split-Conformal', 'StudentLife', 'PHQ-9', 'Zero-Egress'],
     visualType: 'research',
     githubUrl:
       'https://github.com/AmbitiousAnant/RESEARCH-MENTAL-HEALTH-EVALUATOR-AND-RETALIATION-MODEL',
+    verifiedAsset: {
+      src: '/projects/sentinel-architecture.png',
+      alt: 'Sentinel on-device architecture pipeline diagram from the research repository',
+      caption: 'Verified architecture pipeline diagram sourced directly from the Stage-0 research repository.',
+      label: 'Repo Diagram',
+    },
     detail: {
       overview:
-        'A transparent research and validation archive supporting the SENTINEL architecture through iterative technical drafts (V1–V4) and a Stage 0 starter kit explicitly separating verified real-data findings from synthetic baselines.',
+        'A transparent research and validation archive supporting the SENTINEL architecture through iterative technical drafts (V1–V4) and a Stage 0 starter kit explicitly separating verified real-data exploratory findings from synthetic calibration baselines.',
       problemAndMotivation:
         'Early ML safety prototypes frequently blur synthetic benchmarks with clinical validity. This repository documents strict data-provenance boundaries, non-commercial licensing constraints, and reproducible statistical checks prior to any real-world deployment.',
       architectureSummary:
-        'Organized into three validation tracks: real StudentLife PHQ-9 correlation analysis, synthetic split-conformal coverage verification, and multi-turn conversational safety evaluation paired with a zero-egress network audit checklist.',
+        'Organized into three validation tracks: exploratory real StudentLife PHQ-9 correlation analysis, held-out synthetic split-conformal coverage verification, and multi-turn conversational safety evaluation paired with a zero-egress network audit checklist.',
       architectureNodes: [
         {
           step: '01',
-          label: 'Real Survey Check',
-          detail: 'PHQ-9 & sleep-quality correlation on Dartmouth StudentLife (n=46)',
+          label: 'Exploratory PHQ-9 Check',
+          detail: 'Dartmouth StudentLife real pre-term survey correlation (n=46, r=-0.263, p=0.077)',
         },
         {
           step: '02',
           label: 'Conformal Validation',
-          detail: 'Split-conformal coverage script verified across 1,200 synthetic records',
+          detail: 'Held-out n=300 split from 1,200 synthetic cohort (RandomForest, 90.0% coverage)',
         },
         {
           step: '03',
           label: 'Multi-Turn Eval',
-          detail: '24-case multi-turn synthetic EMA evaluation harness against keyword baseline',
+          detail: '24-case hand-labeled synthetic multi-turn EMA harness vs. naive keyword baseline',
         },
         {
           step: '04',
@@ -334,30 +359,30 @@ export const PROJECTS: ProjectItem[] = [
         isCollaborative: false,
         implemented: [
           'Authored Sentinel V1–V4 architectural research drafts and design refinement notes.',
-          'Implemented real StudentLife ingestion and PHQ-9/sleep-quality correlation scripts (n=46) reporting non-significant trends honestly without p-hacking.',
-          'Built 1,200-record synthetic split-conformal validation harness achieving 90.0% empirical coverage vs. 90% nominal target.',
+          'Implemented real StudentLife ingestion and PHQ-9/sleep-quality correlation scripts (02_real_phq9_sleep_correlation.py, n=46) reporting non-significant trends candidly.',
+          'Built 1,200-record synthetic split-conformal validation harness (01_conformal_validate.py) achieving 90.0% empirical coverage on n=300 held-out test records.',
           'Constructed 24-case multi-turn synthetic evaluation harness and zero-egress verification checklist.',
         ],
       },
       resultsAndEvaluation: {
-        headline: 'Honest separation between n=46 real survey trends and synthetic Stage 0 harnesses',
+        headline: 'Explicit provenance split: n=46 exploratory survey trend vs. n=1,200 synthetic conformal check',
         disclaimer:
-          'All Stage 0 scripts explicitly label synthetic vs. real-data provenance; the n=46 sleep-quality correlation (r=-0.263, p=0.077) is honestly documented as a modest trend rather than statistically significant at p<0.05.',
+          'All Stage-0 scripts explicitly label synthetic vs. real-data provenance. The real StudentLife pre-term PHQ-9 × sleep-quality correlation (r=-0.263, p=0.077, n=46) is strictly exploratory and does NOT reach statistical significance (p<0.05).',
         metrics: [
           {
-            label: 'Real PHQ-9 Cohort',
+            label: 'Real StudentLife Survey (Exploratory)',
             value: 'n = 46',
-            note: 'Sleep quality vs. PHQ-9 trend r=-0.263 (p=0.077), StudentLife survey',
+            note: 'Pre-term PHQ-9 vs. sleep quality r=-0.263, p=0.077 (not statistically significant at p<0.05).',
           },
           {
-            label: 'Synthetic Conformal',
+            label: 'Synthetic Split-Conformal Test',
             value: '90.0% Cov.',
-            note: '1,200 generated records matching 90% nominal split-conformal target',
+            note: 'Held-out n=300 test split of 1,200 synthetic rows (600/300/300) vs. 90% nominal target.',
           },
           {
-            label: 'Multi-Turn Harness',
+            label: 'Multi-Turn Synthetic Harness',
             value: '24 Cases',
-            note: 'Structured multi-turn synthetic evaluation & zero-egress checklist',
+            note: 'Hand-labeled multi-turn synthetic EMA exchanges + zero-egress audit checklist.',
           },
         ],
       },

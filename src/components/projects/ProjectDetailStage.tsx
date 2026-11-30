@@ -1,11 +1,14 @@
 'use client';
 
+import { useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowUpRight,
   CheckCircle2,
   FlaskConical,
+  Image as ImageIcon,
   Layers,
   ShieldCheck,
   Users,
@@ -34,7 +37,12 @@ export function ProjectDetailStage({
   revealPulseKey,
 }: ProjectDetailStageProps) {
   const reducedMotion = useReducedMotionPreference();
+  const [viewMode, setViewMode] = useState<'screenshot' | 'schematic'>(
+    project.verifiedAsset ? 'screenshot' : 'schematic'
+  );
   const { detail } = project;
+
+  const showScreenshot = Boolean(project.verifiedAsset && viewMode === 'screenshot');
 
   return (
     <div id="project-detail-stage" className="relative mt-10 scroll-mt-24">
@@ -119,7 +127,7 @@ export function ProjectDetailStage({
               className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#10182A]/80 px-4 py-2.5 font-mono text-xs tracking-[0.14em] text-[#F5F7FF] uppercase transition-colors duration-200 hover:border-[#65E7F5]/45 hover:bg-[#10182A]"
             >
               <GitHubIcon className="h-4 w-4 text-[#65E7F5]" />
-              <span>GitHub Repository</span>
+              <span>SOURCE CODE</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#727E95]" />
             </a>
 
@@ -130,10 +138,14 @@ export function ProjectDetailStage({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#F5F7FF] px-4 py-2.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#070912] uppercase transition-colors duration-200 hover:bg-[#E0ECFF]"
               >
-                <span>{project.liveLabel ?? 'Live Demo'}</span>
+                <span>LIVE DEMO</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
-            ) : null}
+            ) : (
+              <span className="inline-flex items-center rounded-xl border border-white/[0.08] bg-[#0B1020] px-4 py-2.5 font-mono text-xs tracking-[0.14em] text-[#727E95] uppercase">
+                RESEARCH REPO · NO LIVE APP
+              </span>
+            )}
           </div>
         </div>
 
@@ -202,7 +214,63 @@ export function ProjectDetailStage({
           </div>
 
           <div className="space-y-6 lg:col-span-5">
-            <ProjectVisualMockup type={project.visualType} />
+            {project.verifiedAsset ? (
+              <div className="rounded-2xl border border-white/[0.08] bg-[#070912]/80 p-3.5">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#91BFFF] uppercase">
+                    <ImageIcon className="h-3.5 w-3.5" />
+                    {showScreenshot ? project.verifiedAsset.label : 'System Schematic'}
+                  </span>
+                  <div className="inline-flex rounded-lg border border-white/[0.1] bg-[#0B1020] p-0.5 font-mono text-[10px]">
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('screenshot')}
+                      className={cn(
+                        'rounded-md px-2.5 py-1 transition-colors',
+                        showScreenshot
+                          ? 'bg-[#F5F7FF] font-semibold text-[#070912]'
+                          : 'text-[#A8B1C5] hover:text-[#F5F7FF]'
+                      )}
+                    >
+                      Verified Asset
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('schematic')}
+                      className={cn(
+                        'rounded-md px-2.5 py-1 transition-colors',
+                        !showScreenshot
+                          ? 'bg-[#F5F7FF] font-semibold text-[#070912]'
+                          : 'text-[#A8B1C5] hover:text-[#F5F7FF]'
+                      )}
+                    >
+                      Architecture
+                    </button>
+                  </div>
+                </div>
+
+                {showScreenshot ? (
+                  <div>
+                    <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0B1020]">
+                      <Image
+                        src={project.verifiedAsset.src}
+                        alt={project.verifiedAsset.alt}
+                        width={1280}
+                        height={800}
+                        className="h-auto w-full object-cover"
+                      />
+                    </div>
+                    <p className="mt-2 font-mono text-[10px] leading-relaxed text-[#727E95]">
+                      {project.verifiedAsset.caption}
+                    </p>
+                  </div>
+                ) : (
+                  <ProjectVisualMockup type={project.visualType} />
+                )}
+              </div>
+            ) : (
+              <ProjectVisualMockup type={project.visualType} />
+            )}
 
             <div className="rounded-2xl border border-white/[0.08] bg-[#070912]/75 p-5">
               <div className="flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-[#65E7F5] uppercase">

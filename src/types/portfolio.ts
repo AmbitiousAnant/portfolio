@@ -63,6 +63,13 @@ export interface ProjectDetail {
   };
 }
 
+export interface ProjectVisualAsset {
+  src: string;
+  alt: string;
+  caption: string;
+  label: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -76,6 +83,7 @@ export interface ProjectItem {
   githubUrl: string;
   liveUrl?: string;
   liveLabel?: string;
+  verifiedAsset?: ProjectVisualAsset;
   detail: ProjectDetail;
 }
 

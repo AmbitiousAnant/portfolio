@@ -262,7 +262,7 @@ export function SkillsSection() {
                 </p>
 
                 <ul className="mt-5 flex flex-wrap gap-2.5 border-t border-white/[0.08] pt-4">
-                  {group.skills.map((skill) => {
+                  {group.skills.map((skill, sIdx) => {
                     const isSelected = skill.name === selectedSkill;
                     const isConnected = connectedSet.has(skill.name);
                     return (
@@ -293,6 +293,9 @@ export function SkillsSection() {
                           />
                           <span>{skill.name}</span>
                         </button>
+                        {sIdx < group.skills.length - 1 ? (
+                          <span className="sr-only">, </span>
+                        ) : null}
                       </li>
                     );
                   })}
