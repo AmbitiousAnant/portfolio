@@ -1,50 +1,64 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+
+function subscribeReducedMotion(callback: () => void) {
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 export function useReducedMotionPreference(): boolean {
-  const [reduced, setReduced] = useState(false);
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
+}
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
+function subscribeCompactViewport(callback: () => void) {
+  const mq = window.matchMedia('(max-width: 767px)');
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+}
 
-  return reduced;
+function getCompactViewportSnapshot() {
+  return window.matchMedia('(max-width: 767px)').matches;
 }
 
 export function useIsCompactViewport(): boolean {
-  const [compact, setCompact] = useState(false);
+  return useSyncExternalStore(
+    subscribeCompactViewport,
+    getCompactViewportSnapshot,
+    () => false
+  );
+}
 
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const sync = () => setCompact(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
+let cachedWebGLSupport: boolean | null = null;
 
-  return compact;
+function subscribeNoop() {
+  return () => {};
+}
+
+function getWebGLSnapshot(): boolean {
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
+  try {
+    const canvas = document.createElement('canvas');
+    const gl =
+      canvas.getContext('webgl2', { powerPreference: 'high-performance' }) ||
+      canvas.getContext('webgl') ||
+      canvas.getContext('experimental-webgl');
+    cachedWebGLSupport = Boolean(gl);
+  } catch {
+    cachedWebGLSupport = false;
+  }
+  return cachedWebGLSupport;
 }
 
 export function useWebGLSupport(): boolean {
-  const [supported, setSupported] = useState(true);
-
-  useEffect(() => {
-    try {
-      const canvas = document.createElement('canvas');
-      const gl =
-        canvas.getContext('webgl2', { powerPreference: 'high-performance' }) ||
-        canvas.getContext('webgl') ||
-        canvas.getContext('experimental-webgl');
-      setSupported(Boolean(gl));
-    } catch {
-      setSupported(false);
-    }
-  }, []);
-
-  return supported;
+  return useSyncExternalStore(subscribeNoop, getWebGLSnapshot, () => true);
 }
