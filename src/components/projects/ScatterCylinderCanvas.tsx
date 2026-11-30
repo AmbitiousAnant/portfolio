@@ -34,10 +34,10 @@ function ScatterCylinderMesh({
     const colors = new Float32Array(count * 3);
 
     const palette = [
-      new THREE.Color('#7dd3fc'),
-      new THREE.Color('#22d3ee'),
-      new THREE.Color('#a78bfa'),
-      new THREE.Color('#f8fafc'),
+      new THREE.Color('#65e7f5'),
+      new THREE.Color('#91bfff'),
+      new THREE.Color('#8875ff'),
+      new THREE.Color('#b9a8ff'),
     ];
 
     const radius = 5.4;
@@ -155,9 +155,9 @@ function ScatterCylinderMesh({
           >
             <ringGeometry args={[5.35, 5.42, 64]} />
             <meshBasicMaterial
-              color={idx === 1 ? '#8b5cf6' : '#7dd3fc'}
+              color={idx === 1 ? '#8875ff' : '#65e7f5'}
               transparent
-              opacity={idx === 1 ? 0.14 : 0.22}
+              opacity={idx === 1 ? 0.13 : 0.2}
               side={THREE.DoubleSide}
               depthWrite={false}
             />

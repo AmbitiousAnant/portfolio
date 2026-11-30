@@ -14,7 +14,14 @@ export default function HomePage() {
     <NavigationProvider>
       <CursorAura />
       <NavigationSystem />
-      <main id="main-content" className="relative flex min-h-screen flex-col">
+      <main
+        id="main-content"
+        className="ns-ambient-canvas relative flex min-h-screen flex-col"
+      >
+        <div
+          aria-hidden="true"
+          className="ns-noise-overlay pointer-events-none fixed inset-0 z-0"
+        />
         <HeroSection />
         <AboutSection />
         <ProjectsSection />

@@ -220,9 +220,9 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
           <svg className="h-full w-full">
             <defs>
               <linearGradient id="clickPathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#7dd3fc" stopOpacity="1" />
-                <stop offset="50%" stopColor="#22d3ee" stopOpacity="1" />
-                <stop offset="100%" stopColor="#8b5cf6" stopOpacity="1" />
+                <stop offset="0%" stopColor="#65e7f5" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#91bfff" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#8875ff" stopOpacity="0.9" />
               </linearGradient>
               <filter id="clickPathGlow" x="-30%" y="-30%" width="160%" height="160%">
                 <feGaussianBlur stdDeviation="4" result="blur" />

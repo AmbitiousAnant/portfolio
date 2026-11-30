@@ -21,7 +21,6 @@ export const IDENTITY = {
     cgpa: '9.07/10',
   },
   location: 'Delhi NCR, India',
-  coordinates: '28.6692° N, 77.4538° E',
   email: 'anantthakkur19@gmail.com',
   github: 'https://github.com/AmbitiousAnant',
   linkedin: 'https://linkedin.com/in/anant-thakkur-4b970437a',

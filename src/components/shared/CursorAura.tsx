@@ -72,7 +72,7 @@ export function CursorAura() {
         className="absolute -left-28 -top-28 h-56 w-56 rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(34, 211, 238, 0.08) 0%, rgba(139, 92, 246, 0.03) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(101, 231, 245, 0.08) 0%, rgba(136, 117, 255, 0.035) 45%, transparent 72%)',
         }}
       />
       <div
@@ -89,9 +89,9 @@ export function CursorAura() {
           className="h-full w-full rounded-full border transition-colors duration-200"
           style={{
             borderColor: interactive
-              ? 'rgba(34, 211, 238, 0.72)'
-              : 'rgba(147, 197, 253, 0.35)',
-            backgroundColor: interactive ? 'rgba(34, 211, 238, 0.06)' : 'transparent',
+              ? 'rgba(101, 231, 245, 0.72)'
+              : 'rgba(145, 191, 255, 0.35)',
+            backgroundColor: interactive ? 'rgba(101, 231, 245, 0.06)' : 'transparent',
           }}
         />
       </div>

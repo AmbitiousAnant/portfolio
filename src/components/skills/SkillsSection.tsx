@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Network } from 'lucide-react';
 import { SKILL_GROUPS } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import { useReducedMotionPreference } from '@/hooks/useViewportAndMotion';
 import { usePortfolioNavigation } from '@/components/navigation/NavigationContext';
 import { SectionHeader } from '@/components/shared/SectionHeader';
@@ -19,22 +20,22 @@ function findSkillMeta(skillName: string) {
 
 const ACCENT_STYLES = {
   cyan: {
-    badge: 'border-cyan-300/35 bg-cyan-300/10 text-cyan-200',
-    glow: 'hover:border-cyan-300/45',
-    activeChip: 'border-cyan-300 bg-white text-[#04050a] font-semibold',
-    dot: 'bg-cyan-300',
+    badge: 'border-[#65E7F5]/30 bg-[#65E7F5]/10 text-[#65E7F5]',
+    glow: 'hover:border-[#65E7F5]/35',
+    activeChip: 'border-[#F5F7FF] bg-[#F5F7FF] text-[#070912] font-semibold',
+    dot: 'bg-[#65E7F5]',
   },
   ice: {
-    badge: 'border-sky-300/35 bg-sky-300/10 text-sky-200',
-    glow: 'hover:border-sky-300/45',
-    activeChip: 'border-sky-300 bg-white text-[#04050a] font-semibold',
-    dot: 'bg-sky-300',
+    badge: 'border-[#91BFFF]/30 bg-[#91BFFF]/10 text-[#91BFFF]',
+    glow: 'hover:border-[#91BFFF]/35',
+    activeChip: 'border-[#F5F7FF] bg-[#F5F7FF] text-[#070912] font-semibold',
+    dot: 'bg-[#91BFFF]',
   },
   violet: {
-    badge: 'border-violet-400/35 bg-violet-400/10 text-violet-200',
-    glow: 'hover:border-violet-400/45',
-    activeChip: 'border-violet-300 bg-white text-[#04050a] font-semibold',
-    dot: 'bg-violet-400',
+    badge: 'border-[#8875FF]/35 bg-[#8875FF]/12 text-[#B9A8FF]',
+    glow: 'hover:border-[#8875FF]/40',
+    activeChip: 'border-[#F5F7FF] bg-[#F5F7FF] text-[#070912] font-semibold',
+    dot: 'bg-[#B9A8FF]',
   },
 } as const;
 
@@ -50,17 +51,13 @@ export function SkillsSection() {
     <section
       id="skills"
       className={cn(
-        'relative border-t border-white/8 bg-[#04050a] py-24 sm:py-32',
+        'relative py-24 sm:py-32',
         pulsingSection === 'skills' && 'section-route-pulse'
       )}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 20% 40%, rgba(139, 92, 246, 0.07), transparent 45%), radial-gradient(circle at 80% 60%, rgba(125, 211, 252, 0.07), transparent 45%)',
-        }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -72,36 +69,38 @@ export function SkillsSection() {
             description="Select or hover any capability node to trace cross-layer architectural dependencies and see where each technology is applied."
           />
 
-          {/* Live Node Connection Inspector */}
           {activeSkillMeta ? (
             <div className="lab-panel w-full rounded-2xl p-4 lg:max-w-md">
-              <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] text-sky-300 uppercase">
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] text-[#65E7F5] uppercase">
                 <span className="inline-flex items-center gap-1.5">
                   <Network className="h-3.5 w-3.5" />
                   NODE INSPECTOR
                 </span>
-                <span className="text-[#8e9ab2]">{activeSkillMeta.groupTitle}</span>
+                <span className="text-[#727E95]">{activeSkillMeta.groupTitle}</span>
               </div>
-              <div className="mt-2 font-display text-lg font-semibold text-white">
+              <div className="mt-2 font-display text-lg font-semibold text-[#F5F7FF]">
                 {activeSkillMeta.skill.name}
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-slate-200">
-                <span className="text-[#727e96]">CONNECTED:</span>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[#F5F7FF]">
+                <span className="text-[#727E95]">CONNECTED:</span>
                 {activeSkillMeta.skill.connectsTo.map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => setSelectedSkill(c)}
-                    className="rounded border border-sky-300/30 bg-sky-300/10 px-2 py-0.5 text-sky-200 transition-colors hover:bg-sky-300/20"
+                    className="rounded border border-[#65E7F5]/30 bg-[#65E7F5]/10 px-2 py-0.5 text-[#65E7F5] transition-colors hover:bg-[#65E7F5]/20"
                   >
                     {c}
                   </button>
                 ))}
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[#8e9ab2]">
-                <span className="text-[#727e96]">APPLIED IN:</span>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[#727E95]">
+                <span>APPLIED IN:</span>
                 {activeSkillMeta.skill.usedIn.map((u) => (
-                  <span key={u} className="text-slate-100">
+                  <span
+                    key={u}
+                    className="rounded border border-white/[0.08] bg-[#070912]/70 px-2 py-0.5 text-[#A8B1C5]"
+                  >
                     {u}
                   </span>
                 ))}
@@ -110,12 +109,11 @@ export function SkillsSection() {
           ) : null}
         </div>
 
-        {/* Interactive Connected Constellation */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: MOTION_DURATION.component, ease: MOTION_EASE }}
           className="lab-panel mt-10 hidden overflow-hidden rounded-2xl p-5 md:block"
         >
           <svg
@@ -126,13 +124,12 @@ export function SkillsSection() {
           >
             <defs>
               <linearGradient id="skillConstellationGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#7dd3fc" />
-                <stop offset="50%" stopColor="#22d3ee" />
-                <stop offset="100%" stopColor="#a78bfa" />
+                <stop offset="0%" stopColor="#65e7f5" />
+                <stop offset="50%" stopColor="#91bfff" />
+                <stop offset="100%" stopColor="#8875ff" />
               </linearGradient>
             </defs>
 
-            {/* Cross-cluster arcs */}
             {SKILL_GROUPS.map((group, idx) => {
               const x1 = 96 + idx * 192;
               const activeIdx = SKILL_GROUPS.findIndex(
@@ -151,7 +148,7 @@ export function SkillsSection() {
                   fill="none"
                   stroke="url(#skillConstellationGrad)"
                   strokeWidth="2"
-                  strokeOpacity="0.65"
+                  strokeOpacity="0.7"
                 />
               );
             })}
@@ -181,16 +178,16 @@ export function SkillsSection() {
                     r={isPrimary ? 28 : active ? 23 : 18}
                     fill={
                       isPrimary
-                        ? 'rgba(125, 211, 252, 0.2)'
+                        ? 'rgba(101, 231, 245, 0.18)'
                         : active
-                          ? 'rgba(139, 92, 246, 0.14)'
-                          : '#080a12'
+                          ? 'rgba(136, 117, 255, 0.15)'
+                          : '#0b1020'
                     }
                     stroke={
                       isPrimary
-                        ? '#7dd3fc'
+                        ? '#65e7f5'
                         : active
-                          ? '#a78bfa'
+                          ? '#b9a8ff'
                           : 'rgba(255,255,255,0.2)'
                     }
                     strokeWidth={isPrimary ? 2.2 : 1.3}
@@ -199,7 +196,7 @@ export function SkillsSection() {
                     x={cx}
                     y="88"
                     textAnchor="middle"
-                    fill={active ? '#ffffff' : '#8e9ab2'}
+                    fill={active ? '#f5f7ff' : '#a8b1c5'}
                     fontSize="11"
                     fontFamily="monospace"
                     fontWeight="600"
@@ -210,7 +207,7 @@ export function SkillsSection() {
                     x={cx}
                     y="142"
                     textAnchor="middle"
-                    fill={active ? '#ffffff' : '#8e9ab2'}
+                    fill={active ? '#f5f7ff' : '#727e95'}
                     fontSize="11"
                     fontFamily="monospace"
                     letterSpacing="0.08em"
@@ -223,7 +220,6 @@ export function SkillsSection() {
           </svg>
         </motion.div>
 
-        {/* 5 Skill Group Modules */}
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, gIdx) => {
             const theme = ACCENT_STYLES[group.accent];
@@ -234,11 +230,12 @@ export function SkillsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.5,
-                  delay: reducedMotion ? 0 : gIdx * 0.06,
+                  duration: MOTION_DURATION.component,
+                  delay: reducedMotion ? 0 : gIdx * 0.05,
+                  ease: MOTION_EASE,
                 }}
                 className={cn(
-                  'lab-panel rounded-2xl p-6 transition-colors',
+                  'lab-panel rounded-2xl p-6 transition-colors duration-200',
                   theme.glow,
                   gIdx === 4 && 'md:col-span-2 lg:col-span-1'
                 )}
@@ -252,53 +249,54 @@ export function SkillsSection() {
                   >
                     {group.code}
                   </span>
-                  <span className="font-mono text-[11px] text-[#727e96]">
+                  <span className="font-mono text-[11px] text-[#727E95]">
                     {group.skills.length} MODULES
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-white">
+                <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-[#F5F7FF]">
                   {group.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#a1acc2]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#A8B1C5]">
                   {group.subtitle}
                 </p>
 
-                <div className="mt-5 flex flex-wrap gap-2 border-t border-white/8 pt-4">
+                <ul className="mt-5 flex flex-wrap gap-2.5 border-t border-white/[0.08] pt-4">
                   {group.skills.map((skill) => {
                     const isSelected = skill.name === selectedSkill;
                     const isConnected = connectedSet.has(skill.name);
                     return (
-                      <button
-                        key={skill.name}
-                        type="button"
-                        onMouseEnter={() => setSelectedSkill(skill.name)}
-                        onClick={() => setSelectedSkill(skill.name)}
-                        className={cn(
-                          'inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-xs transition-all',
-                          isSelected
-                            ? theme.activeChip
-                            : isConnected
-                              ? 'border-sky-300/45 bg-sky-300/12 text-sky-100'
-                              : 'border-white/10 bg-[#05070e] text-[#cbd5e1] hover:border-white/25 hover:text-white'
-                        )}
-                      >
-                        <span
-                          aria-hidden="true"
+                      <li key={skill.name}>
+                        <button
+                          type="button"
+                          onMouseEnter={() => setSelectedSkill(skill.name)}
+                          onClick={() => setSelectedSkill(skill.name)}
                           className={cn(
-                            'h-1.5 w-1.5 rounded-full',
+                            'inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-xs transition-all duration-200',
                             isSelected
-                              ? 'bg-[#04050a]'
+                              ? theme.activeChip
                               : isConnected
-                                ? theme.dot
-                                : 'bg-white/30'
+                                ? 'border-[#65E7F5]/45 bg-[#65E7F5]/12 text-[#F5F7FF]'
+                                : 'border-white/[0.09] bg-[#070912]/70 text-[#A8B1C5] hover:border-white/[0.22] hover:text-[#F5F7FF]'
                           )}
-                        />
-                        <span>{skill.name}</span>
-                      </button>
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              'h-1.5 w-1.5 rounded-full',
+                              isSelected
+                                ? 'bg-[#070912]'
+                                : isConnected
+                                  ? theme.dot
+                                  : 'bg-white/30'
+                            )}
+                          />
+                          <span>{skill.name}</span>
+                        </button>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </motion.div>
             );
           })}

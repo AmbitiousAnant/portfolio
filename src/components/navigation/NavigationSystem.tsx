@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE, MOTION_SPRING } from '@/lib/motion';
 import { useReducedMotionPreference } from '@/hooks/useViewportAndMotion';
 import { cn } from '@/lib/utils';
 import { usePortfolioNavigation } from './NavigationContext';
@@ -40,36 +41,35 @@ export function NavigationSystem() {
           <nav
             aria-label="Primary Navigation"
             className={cn(
-              'relative flex items-center justify-between rounded-2xl border px-4 py-2.5 backdrop-blur-xl transition-colors duration-300',
+              'relative flex items-center justify-between rounded-2xl border px-4 py-2.5 backdrop-blur-xl transition-all duration-300',
               scrolled
-                ? 'border-white/12 bg-[#06070d]/88 shadow-[0_18px_48px_-16px_rgba(0,0,0,0.9)]'
-                : 'border-white/8 bg-[#06070d]/60'
+                ? 'border-white/[0.12] bg-[#070912]/88 shadow-[0_18px_48px_-16px_rgba(2,4,12,0.9)]'
+                : 'border-white/[0.08] bg-[#0B1020]/55'
             )}
           >
-            {/* Identity Monogram */}
             <a
               href="#home"
               onClick={(e) => {
                 e.preventDefault();
                 navigateTo('home', e.currentTarget);
               }}
-              className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
+              className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65E7F5]"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/6 font-mono text-xs font-semibold tracking-tight text-white transition-colors group-hover:border-sky-300/50 group-hover:bg-sky-300/10">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.14] bg-[#10182A]/90 font-mono text-xs font-semibold tracking-tight text-[#F5F7FF] transition-colors group-hover:border-[#65E7F5]/50">
                 AT
               </div>
               <div className="hidden flex-col sm:flex">
-                <span className="font-display text-xs font-semibold tracking-[0.16em] text-slate-100 uppercase">
+                <span className="font-display text-xs font-semibold tracking-[0.16em] text-[#F5F7FF] uppercase">
                   Anant Thakkur
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.18em] text-[#8a95ad] uppercase">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[#727E95] uppercase">
                   AI/ML · Python · Agentic
                 </span>
               </div>
             </a>
 
-            {/* Desktop Navigation Rail */}
-            <ul className="hidden items-center gap-1 lg:flex">
+            {/* Liquid Navigation Rail */}
+            <ul className="hidden items-center gap-1 rounded-xl border border-white/[0.06] bg-[#070912]/55 p-1 lg:flex">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -81,25 +81,28 @@ export function NavigationSystem() {
                         navigateTo(item.id, e.currentTarget);
                       }}
                       className={cn(
-                        'relative inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300',
+                        'relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] tracking-[0.15em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65E7F5]',
                         isActive
-                          ? 'text-white'
-                          : 'text-[#8e9ab2] hover:text-white'
+                          ? 'text-[#F5F7FF]'
+                          : 'text-[#A8B1C5] hover:text-[#F5F7FF]'
                       )}
                       aria-current={isActive ? 'page' : undefined}
                     >
                       {isActive ? (
                         <motion.span
-                          layoutId="nav-active-pill"
+                          layoutId="nav-liquid-pill"
                           transition={
-                            reducedMotion
-                              ? { duration: 0 }
-                              : { type: 'spring', stiffness: 380, damping: 32 }
+                            reducedMotion ? { duration: 0 } : MOTION_SPRING
                           }
-                          className="absolute inset-0 -z-10 rounded-xl border border-sky-300/35 bg-white/[0.07]"
+                          className="absolute inset-0 -z-10 overflow-hidden rounded-lg border border-[#65E7F5]/35 bg-gradient-to-r from-[#65E7F5]/16 via-[#91BFFF]/14 to-[#8875FF]/16 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
                         />
                       ) : null}
-                      <span className="text-[10px] text-sky-300/80">
+                      <span
+                        className={cn(
+                          'text-[10px]',
+                          isActive ? 'text-[#65E7F5]' : 'text-[#727E95]'
+                        )}
+                      >
                         {item.code}
                       </span>
                       <span>{item.label}</span>
@@ -109,7 +112,6 @@ export function NavigationSystem() {
               })}
             </ul>
 
-            {/* Right Quick Status + Mobile Toggle */}
             <div className="flex items-center gap-3">
               <a
                 href="#contact"
@@ -117,9 +119,9 @@ export function NavigationSystem() {
                   e.preventDefault();
                   navigateTo('contact', e.currentTarget);
                 }}
-                className="hidden items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-slate-100 transition-colors hover:border-sky-300/45 hover:bg-white/10 sm:inline-flex"
+                className="hidden items-center gap-2 rounded-xl border border-white/[0.12] bg-[#10182A]/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#F5F7FF] transition-colors duration-200 hover:border-[#65E7F5]/45 hover:bg-[#10182A] sm:inline-flex"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#65E7F5]" />
                 CONNECT
               </a>
 
@@ -130,7 +132,7 @@ export function NavigationSystem() {
                 aria-label={
                   mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
                 }
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-slate-100 transition-colors hover:border-sky-300/45 lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.12] bg-[#10182A]/80 text-[#F5F7FF] transition-colors hover:border-[#65E7F5]/45 lg:hidden"
               >
                 {mobileMenuOpen ? (
                   <X className="h-4 w-4" />
@@ -140,27 +142,28 @@ export function NavigationSystem() {
               </button>
             </div>
 
-            {/* Scroll Progress Hairline */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-4 bottom-0 h-px overflow-hidden rounded-full bg-white/8"
+              className="absolute inset-x-4 bottom-0 h-px overflow-hidden rounded-full bg-white/[0.07]"
             >
               <div
-                className="h-full origin-left bg-gradient-to-r from-sky-300 via-cyan-300 to-violet-400 transition-transform duration-150"
+                className="h-full origin-left bg-gradient-to-r from-[#65E7F5] via-[#91BFFF] to-[#8875FF] transition-transform duration-150"
                 style={{ transform: `scaleX(${scrollProgress})` }}
               />
             </div>
           </nav>
 
-          {/* Mobile Drawer */}
           <AnimatePresence>
             {mobileMenuOpen ? (
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: reducedMotion ? 0 : 0.2 }}
-                className="mt-2 rounded-2xl border border-white/12 bg-[#06070d]/95 p-3 shadow-2xl backdrop-blur-xl lg:hidden"
+                transition={{
+                  duration: reducedMotion ? 0 : MOTION_DURATION.micro,
+                  ease: MOTION_EASE,
+                }}
+                className="mt-2 rounded-2xl border border-white/[0.12] bg-[#0B1020]/95 p-3 shadow-2xl backdrop-blur-xl lg:hidden"
               >
                 <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                   {NAV_ITEMS.map((item) => {
@@ -177,12 +180,12 @@ export function NavigationSystem() {
                           className={cn(
                             'flex items-center justify-between rounded-xl px-3.5 py-2.5 font-mono text-xs tracking-[0.16em] transition-colors',
                             isActive
-                              ? 'border border-sky-300/35 bg-white/[0.08] text-white'
-                              : 'text-slate-300 hover:bg-white/[0.05] hover:text-white'
+                              ? 'border border-[#65E7F5]/35 bg-[#10182A] text-[#F5F7FF]'
+                              : 'text-[#A8B1C5] hover:bg-white/[0.04] hover:text-[#F5F7FF]'
                           )}
                         >
                           <span>{item.label}</span>
-                          <span className="text-[10px] text-sky-300/80">
+                          <span className="text-[10px] text-[#65E7F5]">
                             {item.code}
                           </span>
                         </a>
@@ -196,42 +199,46 @@ export function NavigationSystem() {
         </div>
       </header>
 
-      {/* Right-Edge Flexible Scroll Waypoint Rail (Desktop) */}
       <aside
-        aria-label="Section Quick Jump"
-        className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
+        aria-label="Scroll Progress and Section Navigation"
+        className="fixed top-1/2 right-3.5 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
       >
-        {NAV_ITEMS.map((item) => {
-          const isActive = activeSection === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={(e) => navigateTo(item.id, e.currentTarget)}
-              aria-label={`Jump to ${item.label}`}
-              className="group flex items-center gap-2.5 py-0.5 focus-visible:outline-none"
-            >
-              <span
-                className={cn(
-                  'rounded-md border border-white/10 bg-[#080a12]/90 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] backdrop-blur-md transition-all',
-                  isActive
-                    ? 'border-sky-300/40 text-white opacity-100'
-                    : 'text-slate-400 opacity-0 group-hover:opacity-100'
-                )}
+        <div className="relative flex flex-col items-end gap-2.5 py-1">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-2 right-[5px] bottom-2 w-px bg-white/[0.08]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-2 right-[5px] bottom-2 w-px origin-top bg-gradient-to-b from-[#65E7F5] via-[#91BFFF] to-[#8875FF]"
+            style={{ transform: `scaleY(${scrollProgress})` }}
+          />
+
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={(e) => navigateTo(item.id, e.currentTarget)}
+                aria-label={`Jump to ${item.label}`}
+                className="group relative flex items-center gap-2.5 py-0.5 focus-visible:outline-none"
               >
-                {item.code} · {item.label}
-              </span>
-              <span
-                className={cn(
-                  'block rounded-full transition-all',
-                  isActive
-                    ? 'h-3 w-3 bg-sky-300 shadow-[0_0_12px_rgba(125,211,252,0.85)]'
-                    : 'h-2 w-2 bg-white/25 group-hover:bg-white/65'
-                )}
-              />
-            </button>
-          );
-        })}
+                <span className="pointer-events-none rounded-md border border-white/[0.1] bg-[#0B1020]/95 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-[#F5F7FF] opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
+                  {item.code} · {item.label}
+                </span>
+                <span
+                  className={cn(
+                    'relative z-10 block rounded-full transition-all duration-200',
+                    isActive
+                      ? 'h-3 w-3 bg-[#65E7F5] shadow-[0_0_12px_rgba(101,231,245,0.85)]'
+                      : 'h-2.5 w-2.5 border border-white/25 bg-[#0B1020] group-hover:border-[#91BFFF]'
+                  )}
+                />
+              </button>
+            );
+          })}
+        </div>
       </aside>
     </>
   );

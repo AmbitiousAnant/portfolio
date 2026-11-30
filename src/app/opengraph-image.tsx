@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           justifyContent: 'space-between',
           padding: '64px 72px',
           background:
-            'radial-gradient(circle at 75% 28%, rgba(34,211,238,0.18), transparent 46%), radial-gradient(circle at 25% 78%, rgba(139,92,246,0.16), transparent 48%), #030508',
-          color: '#f8fafc',
+            'radial-gradient(circle at 75% 28%, rgba(101,231,245,0.18), transparent 46%), radial-gradient(circle at 25% 78%, rgba(136,117,255,0.16), transparent 48%), #070912',
+          color: '#f5f7ff',
           fontFamily: 'sans-serif',
         }}
       >

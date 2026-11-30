@@ -38,6 +38,24 @@ export function useIsCompactViewport(): boolean {
   );
 }
 
+function subscribeTabletViewport(callback: () => void) {
+  const mq = window.matchMedia('(min-width: 768px) and (max-width: 1023px)');
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+}
+
+function getTabletViewportSnapshot() {
+  return window.matchMedia('(min-width: 768px) and (max-width: 1023px)').matches;
+}
+
+export function useIsTabletViewport(): boolean {
+  return useSyncExternalStore(
+    subscribeTabletViewport,
+    getTabletViewportSnapshot,
+    () => false
+  );
+}
+
 let cachedWebGLSupport: boolean | null = null;
 
 function subscribeNoop() {

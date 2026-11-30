@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Award, BadgeCheck, Trophy } from 'lucide-react';
 import { ACHIEVEMENTS, CERTIFICATIONS } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import { useReducedMotionPreference } from '@/hooks/useViewportAndMotion';
 import { usePortfolioNavigation } from '@/components/navigation/NavigationContext';
 import { SectionHeader } from '@/components/shared/SectionHeader';
@@ -16,11 +17,14 @@ export function AchievementsSection() {
     <section
       id="achievements"
       className={cn(
-        'relative border-t border-white/8 bg-[#060811] py-24 sm:py-32',
+        'relative py-24 sm:py-32',
         pulsingSection === 'achievements' && 'section-route-pulse'
       )}
     >
-      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-25" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -30,9 +34,8 @@ export function AchievementsSection() {
           description="Competition placements, competitive programming ratings, algorithmic problem-solving volume, and completed technical credentials."
         />
 
-        {/* Achievements Grid */}
         <div className="mt-12">
-          <div className="mb-5 flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-sky-300 uppercase">
+          <div className="mb-5 flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#91BFFF] uppercase">
             <Trophy className="h-4 w-4" />
             <span>COMPETITIVE & HACKATHON ACHIEVEMENTS</span>
           </div>
@@ -45,8 +48,9 @@ export function AchievementsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.45,
-                  delay: reducedMotion ? 0 : idx * 0.05,
+                  duration: MOTION_DURATION.component,
+                  delay: reducedMotion ? 0 : idx * 0.04,
+                  ease: MOTION_EASE,
                 }}
                 className={cn(
                   'lab-panel lab-panel-interactive rounded-2xl p-5',
@@ -54,17 +58,17 @@ export function AchievementsSection() {
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] tracking-[0.16em] text-[#8e9ab2] uppercase">
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-[#727E95] uppercase">
                     {item.category}
                   </span>
-                  <span className="rounded-md border border-sky-300/30 bg-sky-300/10 px-2 py-0.5 font-mono text-[11px] text-sky-200">
+                  <span className="rounded-md border border-[#91BFFF]/30 bg-[#91BFFF]/10 px-2 py-0.5 font-mono text-[11px] text-[#91BFFF]">
                     {item.metric}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-white">
+                <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-[#F5F7FF]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#a1acc2]">
+                <p className="mt-2 text-sm leading-relaxed text-[#A8B1C5]">
                   {item.detail}
                 </p>
               </motion.div>
@@ -72,9 +76,8 @@ export function AchievementsSection() {
           </div>
         </div>
 
-        {/* Certifications Grid */}
         <div className="mt-14">
-          <div className="mb-5 flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-violet-300 uppercase">
+          <div className="mb-5 flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#B9A8FF] uppercase">
             <Award className="h-4 w-4" />
             <span>COURSEWORK & CERTIFICATIONS</span>
           </div>
@@ -87,26 +90,27 @@ export function AchievementsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.45,
-                  delay: reducedMotion ? 0 : idx * 0.06,
+                  duration: MOTION_DURATION.component,
+                  delay: reducedMotion ? 0 : idx * 0.05,
+                  ease: MOTION_EASE,
                 }}
                 className="lab-panel flex items-start justify-between gap-4 rounded-2xl p-5"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-400/10 text-violet-300">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#8875FF]/30 bg-[#8875FF]/12 text-[#B9A8FF]">
                     <BadgeCheck className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="font-mono text-[11px] tracking-[0.14em] text-[#8e9ab2] uppercase">
+                    <div className="font-mono text-[11px] tracking-[0.14em] text-[#727E95] uppercase">
                       {cert.issuer}
                     </div>
-                    <h3 className="mt-1 font-display text-base font-semibold text-white sm:text-lg">
+                    <h3 className="mt-1 font-display text-base font-semibold text-[#F5F7FF] sm:text-lg">
                       {cert.title}
                     </h3>
                   </div>
                 </div>
 
-                <span className="shrink-0 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-slate-200">
+                <span className="shrink-0 rounded-lg border border-white/[0.1] bg-[#070912]/70 px-2.5 py-1 font-mono text-xs text-[#F5F7FF]">
                   {cert.credentialDetail}
                 </span>
               </motion.div>

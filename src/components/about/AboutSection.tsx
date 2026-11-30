@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, Database, GraduationCap, Layers, Sparkles } from 'lucide-react';
 import { ABOUT_CONTENT, IDENTITY } from '@/data/portfolio';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import { useReducedMotionPreference } from '@/hooks/useViewportAndMotion';
 import { usePortfolioNavigation } from '@/components/navigation/NavigationContext';
 import { SectionHeader } from '@/components/shared/SectionHeader';
+import { SpotlightCard } from '@/components/shared/SpotlightCard';
 import { cn } from '@/lib/utils';
 
 const CAPABILITY_ICONS = [Cpu, Sparkles, Database, Layers] as const;
@@ -20,11 +22,14 @@ export function AboutSection() {
     <section
       id="about"
       className={cn(
-        'relative border-t border-white/8 bg-[#060811] py-24 sm:py-32',
+        'relative py-24 sm:py-32',
         pulsingSection === 'about' && 'section-route-pulse'
       )}
     >
-      <div className="bg-lab-grid pointer-events-none absolute inset-0 opacity-30" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent"
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -34,18 +39,20 @@ export function AboutSection() {
         />
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Bio Narrative + Education */}
-          <div className="space-y-8 lg:col-span-5">
+          {/* Left Editorial Bio Narrative + Education */}
+          <div className="space-y-6 lg:col-span-5">
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: MOTION_DURATION.component, ease: MOTION_EASE }}
               className="lab-panel rounded-2xl p-6 sm:p-8"
             >
-              <div className="space-y-4 text-base leading-relaxed text-[#cbd5e1]">
+              <div className="space-y-4 text-base leading-relaxed text-[#A8B1C5]">
                 {ABOUT_CONTENT.paragraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
+                  <p key={idx} className={idx === 0 ? 'text-[#F5F7FF]' : undefined}>
+                    {para}
+                  </p>
                 ))}
               </div>
             </motion.div>
@@ -55,51 +62,57 @@ export function AboutSection() {
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: reducedMotion ? 0 : 0.08 }}
-              className="lab-panel relative overflow-hidden rounded-2xl p-6"
+              transition={{
+                duration: MOTION_DURATION.component,
+                delay: reducedMotion ? 0 : 0.08,
+                ease: MOTION_EASE,
+              }}
             >
-              <div className="absolute top-0 right-0 h-28 w-28 translate-x-8 -translate-y-8 rounded-full bg-sky-300/12 blur-2xl" />
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-300/30 bg-sky-300/10 text-sky-300">
-                    <GraduationCap className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-sky-300 uppercase">
-                      ACADEMIC FOUNDATION
+              <SpotlightCard className="rounded-2xl p-6">
+                <div className="relative z-10">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#65E7F5]/30 bg-[#65E7F5]/10 text-[#65E7F5]">
+                        <GraduationCap className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <span className="font-mono text-[10px] tracking-[0.2em] text-[#91BFFF] uppercase">
+                          ACADEMIC FOUNDATION
+                        </span>
+                        <h3 className="font-display text-lg font-semibold text-[#F5F7FF]">
+                          {IDENTITY.education.institution}
+                        </h3>
+                      </div>
+                    </div>
+                    <span className="rounded-lg border border-white/[0.1] bg-[#070912]/70 px-2.5 py-1 font-mono text-xs text-[#A8B1C5]">
+                      {IDENTITY.education.period}
                     </span>
-                    <h3 className="font-display text-lg font-semibold text-white">
-                      {IDENTITY.education.institution}
-                    </h3>
                   </div>
-                </div>
-                <span className="rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-slate-200">
-                  {IDENTITY.education.period}
-                </span>
-              </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/8 pt-4">
-                <div>
-                  <div className="text-sm font-medium text-slate-100">
-                    {IDENTITY.education.shortDegree}
-                  </div>
-                  <div className="mt-0.5 font-mono text-xs text-[#8e9ab2]">
-                    {IDENTITY.education.city}, India
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-4">
+                    <div>
+                      <div className="text-sm font-medium text-[#F5F7FF]">
+                        {IDENTITY.education.shortDegree}
+                      </div>
+                      <div className="mt-0.5 font-mono text-xs text-[#727E95]">
+                        {IDENTITY.education.city}, India
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-[#65E7F5]/25 bg-[#65E7F5]/10 px-3.5 py-2 text-right">
+                      <div className="font-mono text-[10px] tracking-[0.18em] text-[#65E7F5] uppercase">
+                        CGPA
+                      </div>
+                      <div className="font-display text-lg font-bold text-[#F5F7FF]">
+                        {IDENTITY.education.cgpa}
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div className="rounded-xl border border-sky-300/30 bg-sky-300/10 px-3.5 py-2 text-right">
-                  <div className="font-mono text-[10px] tracking-[0.18em] text-sky-300 uppercase">
-                    CGPA
-                  </div>
-                  <div className="font-display text-lg font-bold text-white">
-                    {IDENTITY.education.cgpa}
-                  </div>
-                </div>
-              </div>
+              </SpotlightCard>
             </motion.div>
           </div>
 
-          {/* Right Capability Panels + Connected Topology */}
+          {/* Right Capability Panels + System Topology */}
           <div className="space-y-6 lg:col-span-7">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {ABOUT_CONTENT.capabilities.map((cap, idx) => {
@@ -112,50 +125,56 @@ export function AboutSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.25 }}
                     transition={{
-                      duration: 0.5,
+                      duration: MOTION_DURATION.component,
                       delay: reducedMotion ? 0 : idx * 0.06,
+                      ease: MOTION_EASE,
                     }}
-                    onMouseEnter={() => setHoveredIndex(idx)}
-                    onFocus={() => setHoveredIndex(idx)}
-                    tabIndex={0}
-                    className={cn(
-                      'lab-panel lab-panel-interactive group cursor-default rounded-2xl p-6 focus-visible:outline-2 focus-visible:outline-sky-300',
-                      isActive && 'border-sky-300/40'
-                    )}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs tracking-[0.2em] text-sky-300">
-                        {cap.code}
-                      </span>
-                      <div
-                        className={cn(
-                          'flex h-9 w-9 items-center justify-center rounded-xl border transition-colors',
-                          isActive
-                            ? 'border-sky-300/45 bg-sky-300/15 text-sky-200'
-                            : 'border-white/12 bg-white/[0.04] text-[#8e9ab2]'
-                        )}
-                      >
-                        <Icon className="h-4 w-4" />
+                    <SpotlightCard
+                      onMouseEnter={() => setHoveredIndex(idx)}
+                      onFocus={() => setHoveredIndex(idx)}
+                      tabIndex={0}
+                      className={cn(
+                        'group h-full cursor-default rounded-2xl p-6 focus-visible:outline-2 focus-visible:outline-[#65E7F5]',
+                        isActive && 'border-[#91BFFF]/35'
+                      )}
+                    >
+                      <div className="relative z-10">
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-xs tracking-[0.2em] text-[#65E7F5]">
+                            {cap.code}
+                          </span>
+                          <div
+                            className={cn(
+                              'flex h-9 w-9 items-center justify-center rounded-xl border transition-colors duration-200',
+                              isActive
+                                ? 'border-[#65E7F5]/45 bg-[#65E7F5]/12 text-[#65E7F5]'
+                                : 'border-white/[0.1] bg-[#070912]/60 text-[#727E95]'
+                            )}
+                          >
+                            <Icon className="h-4 w-4" />
+                          </div>
+                        </div>
+
+                        <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-[#F5F7FF]">
+                          {cap.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#A8B1C5]">
+                          {cap.summary}
+                        </p>
+
+                        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3">
+                          {cap.modules.map((mod) => (
+                            <span
+                              key={mod}
+                              className="rounded-md border border-white/[0.08] bg-[#070912]/70 px-2 py-0.5 font-mono text-[11px] text-[#A8B1C5]"
+                            >
+                              {mod}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-
-                    <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-white">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#a1acc2]">
-                      {cap.summary}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/8 pt-3">
-                      {cap.modules.map((mod) => (
-                        <span
-                          key={mod}
-                          className="rounded-md border border-white/10 bg-[#04050a]/80 px-2 py-0.5 font-mono text-[11px] text-slate-200"
-                        >
-                          {mod}
-                        </span>
-                      ))}
-                    </div>
+                    </SpotlightCard>
                   </motion.div>
                 );
               })}
@@ -166,14 +185,14 @@ export function AboutSection() {
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: MOTION_DURATION.component, ease: MOTION_EASE }}
               className="lab-panel rounded-2xl p-5 sm:p-6"
             >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-[#8e9ab2] uppercase">
+                <span className="font-mono text-[11px] tracking-[0.2em] text-[#727E95] uppercase">
                   SYSTEM TOPOLOGY // FULL-STACK AI FLOW
                 </span>
-                <span className="font-mono text-[11px] text-sky-300">
+                <span className="font-mono text-[11px] text-[#65E7F5]">
                   ACTIVE NODE: {ABOUT_CONTENT.capabilities[hoveredIndex]?.code} —{' '}
                   {ABOUT_CONTENT.capabilities[hoveredIndex]?.title}
                 </span>
@@ -187,9 +206,9 @@ export function AboutSection() {
               >
                 <defs>
                   <linearGradient id="aboutPipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#7dd3fc" />
-                    <stop offset="50%" stopColor="#22d3ee" />
-                    <stop offset="100%" stopColor="#a78bfa" />
+                    <stop offset="0%" stopColor="#65e7f5" />
+                    <stop offset="50%" stopColor="#91bfff" />
+                    <stop offset="100%" stopColor="#8875ff" />
                   </linearGradient>
                 </defs>
 
@@ -198,7 +217,7 @@ export function AboutSection() {
                   y1="52"
                   x2="670"
                   y2="52"
-                  stroke="rgba(255, 255, 255, 0.14)"
+                  stroke="rgba(255, 255, 255, 0.12)"
                   strokeWidth="2"
                   strokeDasharray="5 5"
                 />
@@ -224,15 +243,15 @@ export function AboutSection() {
                         cx={cx}
                         cy="52"
                         r={active ? 22 : 16}
-                        fill={active ? 'rgba(125, 211, 252, 0.14)' : '#080a12'}
-                        stroke={active ? '#7dd3fc' : 'rgba(255, 255, 255, 0.25)'}
-                        strokeWidth={active ? 2 : 1.25}
+                        fill={active ? 'rgba(101, 231, 245, 0.14)' : '#0b1020'}
+                        stroke={active ? '#65e7f5' : 'rgba(255, 255, 255, 0.2)'}
+                        strokeWidth={active ? 2 : 1.2}
                       />
                       <text
                         x={cx}
                         y="56"
                         textAnchor="middle"
-                        fill={active ? '#bae6fd' : '#a1acc2'}
+                        fill={active ? '#65e7f5' : '#a8b1c5'}
                         fontSize="11"
                         fontFamily="monospace"
                         fontWeight="600"
@@ -243,7 +262,7 @@ export function AboutSection() {
                         x={cx}
                         y="98"
                         textAnchor="middle"
-                        fill={active ? '#ffffff' : '#8e9ab2'}
+                        fill={active ? '#f5f7ff' : '#727e95'}
                         fontSize="11"
                         fontFamily="monospace"
                         letterSpacing="0.08em"
