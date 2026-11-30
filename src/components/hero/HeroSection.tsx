@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Compass, MapPin, Terminal } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Compass, Download, MapPin, Terminal } from 'lucide-react';
 import { HERO_COPY, IDENTITY } from '@/data/portfolio';
 import { MOTION_EASE } from '@/lib/motion';
 import { useReducedMotionPreference } from '@/hooks/useViewportAndMotion';
@@ -220,11 +220,22 @@ export function HeroSection() {
                   href={IDENTITY.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.12] bg-[#0B1020]/75 px-6 py-3.5 font-mono text-xs font-medium tracking-[0.16em] text-[#F5F7FF] uppercase backdrop-blur-md transition-colors duration-200 hover:border-[#65E7F5]/45 hover:bg-[#10182A]/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65E7F5]"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.12] bg-[#0B1020]/75 px-5 py-3.5 font-mono text-xs font-medium tracking-[0.16em] text-[#F5F7FF] uppercase backdrop-blur-md transition-colors duration-200 hover:border-[#65E7F5]/45 hover:bg-[#10182A]/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65E7F5]"
                 >
                   <GitHubIcon className="h-4 w-4 text-[#65E7F5]" />
                   <span>{HERO_COPY.secondaryCta}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#727E95]" />
+                </a>
+              </MagneticWrapper>
+
+              <MagneticWrapper>
+                <a
+                  href={IDENTITY.resumeUrl}
+                  download={IDENTITY.resumeFileName}
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-[#65E7F5]/35 bg-[#65E7F5]/10 px-5 py-3.5 font-mono text-xs font-semibold tracking-[0.16em] text-[#65E7F5] uppercase backdrop-blur-md transition-colors duration-200 hover:border-[#65E7F5]/65 hover:bg-[#65E7F5]/18 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65E7F5]"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>DOWNLOAD RESUME</span>
                 </a>
               </MagneticWrapper>
             </motion.div>

@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Download,
   Mail,
   MapPin,
 } from 'lucide-react';
@@ -134,6 +135,17 @@ export function ContactSection() {
                     >
                       <Mail className="h-4 w-4" />
                       <span>Send Email</span>
+                    </a>
+                  </MagneticWrapper>
+
+                  <MagneticWrapper>
+                    <a
+                      href={IDENTITY.resumeUrl}
+                      download={IDENTITY.resumeFileName}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#65E7F5]/35 bg-[#65E7F5]/10 px-4 py-2.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#65E7F5] uppercase transition-colors duration-200 hover:border-[#65E7F5]/65 hover:bg-[#65E7F5]/18"
+                    >
+                      <Download className="h-4 w-4" />
+                      <span>DOWNLOAD RESUME</span>
                     </a>
                   </MagneticWrapper>
                 </div>

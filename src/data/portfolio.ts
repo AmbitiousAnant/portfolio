@@ -21,9 +21,11 @@ export const IDENTITY = {
     cgpa: '9.07/10',
   },
   location: 'Delhi NCR, India',
-  email: 'anantthakkur19@gmail.com',
+  email: 'ananthakkur19@gmail.com',
   github: 'https://github.com/AmbitiousAnant',
   linkedin: 'https://linkedin.com/in/anant-thakkur-4b970437a',
+  resumeUrl: '/Anant_Thakkur_Resume.pdf',
+  resumeFileName: 'Anant_Thakkur_Resume.pdf',
   positioning:
     'Python-based AI systems, LLM applications, backend engineering, multi-agent systems, machine learning and production-oriented software development.',
 };

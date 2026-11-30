@@ -100,10 +100,12 @@ export function ProjectsSection() {
                     href={proj.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${proj.title} GitHub`}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.11] bg-[#10182A] text-[#F5F7FF] transition-colors hover:border-[#65E7F5]/45"
+                    aria-label={`${proj.title} Source Code`}
+                    title="Source Code (GitHub)"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.11] bg-[#10182A] px-2 py-1 font-mono text-[10px] text-[#F5F7FF] transition-colors hover:border-[#65E7F5]/45"
                   >
-                    <GitHubIcon className="h-3.5 w-3.5" />
+                    <GitHubIcon className="h-3 w-3 text-[#65E7F5]" />
+                    <span>CODE</span>
                   </a>
                   {proj.liveUrl ? (
                     <a
@@ -111,9 +113,11 @@ export function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${proj.title} Live Demo`}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#65E7F5]/30 bg-[#65E7F5]/10 text-[#65E7F5] transition-colors hover:bg-[#65E7F5]/20"
+                      title="Open Live Demo"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#65E7F5]/30 bg-[#65E7F5]/10 px-2 py-1 font-mono text-[10px] text-[#65E7F5] transition-colors hover:bg-[#65E7F5]/20"
                     >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <span>DEMO</span>
+                      <ArrowUpRight className="h-3 w-3" />
                     </a>
                   ) : null}
                 </div>

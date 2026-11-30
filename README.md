@@ -21,6 +21,7 @@ Interactive portfolio website for **Anant Thakkur** (AI/ML Developer | Python Ba
 - **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript 5
 - **UI & Styling**: React 19, Tailwind CSS 4, Lucide React
+- **Typography**: Space Grotesk, Inter, IBM Plex Mono
 - **3D Graphics**: Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`)
 - **Motion**: Framer Motion
 
