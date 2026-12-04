@@ -104,6 +104,7 @@ export interface SkillNode {
   name: string;
   connectsTo: string[];
   usedIn: string[];
+  detail?: string;
 }
 
 export interface SkillGroup {
@@ -115,19 +116,31 @@ export interface SkillGroup {
   skills: SkillNode[];
 }
 
+export type AchievementKind = 'award' | 'ranking' | 'participation';
+
 export interface AchievementItem {
   id: string;
+  kind: AchievementKind;
   title: string;
   category: string;
   metric: string;
   detail: string;
+  sourceNote?: string;
 }
+
+export type CredentialCategory =
+  | 'Professional Certifications'
+  | 'Technical Courses'
+  | 'Workshops & Seminars';
 
 export interface CertificationItem {
   id: string;
+  category: CredentialCategory;
   issuer: string;
   title: string;
   credentialDetail: string;
+  sourceLabel: string;
+  credentialUrl?: string;
 }
 
 export type KaggleCategory =
@@ -187,10 +200,27 @@ export interface KaggleModelFamily {
   }[];
 }
 
+export interface KaggleOfficialResult {
+  rankDisplay: string;
+  rankConflictNote: string;
+  publicLb: string;
+  privateLb: string;
+  submissionsCount: string;
+}
+
+export interface KagglePostDeadlineResearch {
+  experimentLabel: string;
+  privateScore: string;
+  nestedCv: string;
+  improvementSummary: string;
+}
+
 export interface KaggleCaseStudy {
   domain: string;
+  recruiterOverview: string;
   executiveSummary: string;
-  metricsBadges: KaggleBadge[];
+  officialResult: KaggleOfficialResult;
+  postDeadlineResearch: KagglePostDeadlineResearch;
   pillars: KagglePillar[];
   progression: KaggleMilestone[];
   filterEquation?: string;
@@ -204,7 +234,6 @@ export interface KaggleCaseStudy {
 export interface KaggleCompetition {
   id: string;
   featured: boolean;
-  isTemplate?: boolean;
   title: string;
   year: string;
   category: KaggleCategory;
@@ -225,7 +254,7 @@ export interface KaggleProfileMeta {
   handle: string;
   profileUrl: string;
   bestPublicLb: string;
-  bestPrivateLb: string;
-  bestOfficialStanding: string;
+  officialPrivateLb: string;
+  postDeadlineNote: string;
   specialties: string[];
 }

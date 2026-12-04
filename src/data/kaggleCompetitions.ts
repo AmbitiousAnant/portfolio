@@ -7,9 +7,9 @@ import type {
 export const KAGGLE_PROFILE: KaggleProfileMeta = {
   handle: 'anantthakkur',
   profileUrl: 'https://www.kaggle.com/anantthakkur',
-  bestPublicLb: '0.80248 (Aura EMG V48)',
-  bestPrivateLb: '0.67330 Official · 0.70421 V50',
-  bestOfficialStanding: 'Rank #187 · 31 Submissions',
+  bestPublicLb: '0.80248 (Aura EMG · Official Split)',
+  officialPrivateLb: '0.67330',
+  postDeadlineNote: 'V50 post-deadline experiment reached 0.70421 (unranked)',
   specialties: [
     'Signal Processing',
     'Time-Series & Multi-Modal DL',
@@ -18,38 +18,26 @@ export const KAGGLE_PROFILE: KaggleProfileMeta = {
   ],
 };
 
-export const KAGGLE_COMPETITION_CATEGORIES: ReadonlyArray<'All' | KaggleCategory> = [
-  'All',
-  'Time-Series / Biosignals',
-  'Tabular',
-  'Computer Vision',
-  'NLP',
-];
-
 /**
- * Competitive ML Catalog.
- * To publish a draft entry:
- * 1) Replace the placeholder fields below.
- * 2) Set `isTemplate: false` (or remove the `isTemplate` flag).
- * Total Competitions Attended in the Summary Bar updates automatically.
+ * Documented Kaggle competitions only.
+ * Append additional entries only after confirming the live competition record and submissions.
  */
 export const KAGGLE_COMPETITIONS: KaggleCompetition[] = [
   {
     id: 'aura-emg-challenge',
     featured: true,
-    isTemplate: false,
     title: 'VR Calibration-Free EMG Challenge (Aura Challenge / PiEEG)',
     year: '2026',
     category: 'Time-Series / Biosignals',
-    rank: '#187 Official | 0.70421 Private (V50)',
-    publicScore: '0.80248',
-    privateScore: '0.67330 (0.70421 V50)',
+    rank: 'Rank #187 (Notes) / 225/406 (Earlier Resume)',
+    publicScore: '0.80248 (Official)',
+    privateScore: '0.67330 (Official) · 0.70421 (V50 Post-Deadline)',
     cvScore: '0.7046 (Nested 5-Fold Group-CV)',
     submissionsCount: '31',
     keyTechnique:
-      'Adversarial Validation + 6th-order Super-Gaussian WideStop (43–67 / 93–127 Hz) + p60 Gain',
+      'Signal Forensics + Adversarial Validation + Multi-Modal EMG/IMU Ensemble',
     summary:
-      'Cross-subject 6-gesture classification from 8-ch EMG + 6-axis IMU. Solved severe test-hardware mains-hum shift via Adversarial Validation and a custom WideStop (43–67 / 93–127 Hz) band-stop filter, driving a +0.0568 Public LB and +0.0529 Private LB jump.',
+      'Developed a cross-subject EMG classification pipeline combining signal processing, adversarial validation and multimodal deep-learning models to address distribution shifts between training and test hardware.',
     stack: [
       'PyTorch',
       'LightGBM',
@@ -59,32 +47,29 @@ export const KAGGLE_COMPETITIONS: KaggleCompetition[] = [
       'Adversarial Validation',
       'Sinkhorn OT',
     ],
-    githubUrl: 'https://github.com/AmbitiousAnant/aura-emg-challenge',
+    githubUrl: 'https://github.com/AmbitiousAnant/AURA-CALIBRATING-EMG',
     kaggleUrl: 'https://www.kaggle.com/anantthakkur',
     caseStudy: {
       domain: 'Biosignal Processing (8-Ch EMG + 6-Axis IMU), Cross-Subject Generalization',
+      recruiterOverview:
+        'Developed a cross-subject EMG classification pipeline combining signal processing, adversarial validation and multimodal deep-learning models to address distribution shifts between training and test hardware.',
       executiveSummary:
-        'Classified 6 hand gestures (rest, fist, open, point, pinch, thumb-up) from 8-channel forearm surface EMG (ch1..ch8) and 6-axis IMU (ax..gz) recordings across completely unseen human subjects without per-user calibration. Controlled A/B signal forensics diagnosed test-hardware 50/60 Hz mains interference, rejected high-CV/high-shift traps, and aligned Nested 5-Fold Stratified Group-CV (0.7046) within 0.0004 of unseen Private LB (0.70421).',
-      metricsBadges: [
-        {
-          label: 'Official Rank',
-          value: '#187',
-          sublabel: '0.67330 Private LB · 0.80248 Public LB · 31 Submissions',
-          tone: 'cyan',
-        },
-        {
-          label: 'Post-Deadline CV Winner',
-          value: '0.70421',
-          sublabel: 'Matched 0.7046 Nested 5-Fold Group-CV within 0.0004',
-          tone: 'violet',
-        },
-        {
-          label: 'Signal Fix Impact',
-          value: '+0.0568 Pub / +0.0529 Priv',
-          sublabel: '+0.05679 Public / +0.05291 Private via 100% Pure WideStop filter',
-          tone: 'ice',
-        },
-      ],
+        'Classified 6 hand gestures (rest, fist, open, point, pinch, thumb-up) from 8-channel forearm surface EMG (ch1..ch8) and 6-axis IMU (ax..gz) recordings across unseen subjects without per-user calibration. Controlled A/B signal forensics diagnosed test-hardware 50/60 Hz mains interference, rejected high-CV/high-shift traps, and aligned Nested 5-Fold Stratified Group-CV (0.7046) within 0.0004 of post-deadline V50 Private evaluation (0.70421).',
+      officialResult: {
+        rankDisplay: '#187 (Notes) · 225/406 (Earlier Resume)',
+        rankConflictNote:
+          'Flagged for manual verification: two ranking figures appear across prior materials (#187 across 31 submissions in solution notes vs. 225/406 in an earlier resume PDF). Awaiting final Kaggle leaderboard screenshot confirmation.',
+        publicLb: '0.80248',
+        privateLb: '0.67330',
+        submissionsCount: '31',
+      },
+      postDeadlineResearch: {
+        experimentLabel: 'Post-Deadline V50 Experiment (Unranked)',
+        privateScore: '0.70421',
+        nestedCv: '0.7046 (Nested 5-Fold Group-CV)',
+        improvementSummary:
+          '7-model 100% Pure WideStop multi-modal stack adding DualResSpec2DNet (-0.0176 OOF NLL vs. V48). Reported strictly as post-deadline validation research, not an official leaderboard rank.',
+      },
       pillars: [
         {
           step: '01',
@@ -228,87 +213,35 @@ export const KAGGLE_COMPETITIONS: KaggleCompetition[] = [
         },
         {
           version: 'V48',
-          label: 'Pure WideStop 5-Model (Official #187)',
+          label: 'Pure WideStop 5-Model (Official Competition Build)',
           pipeline: '100% Pure WideStop (5-Model, p60)',
           cvScore: '0.7033',
           publicLb: '0.80248',
           privateLb: '0.67330',
           highlight: true,
-          note: 'Official Ranking Blend',
+          note: 'Official Final Blend',
         },
         {
           version: 'V50',
-          label: 'Pure WideStop 7-Model (Post-Deadline)',
+          label: 'Pure WideStop 7-Model (Post-Deadline Experiment)',
           pipeline: '100% Pure WideStop (7-Model, +DualResSpec)',
           cvScore: '0.7046',
           publicLb: '0.79449',
           privateLb: '0.70421',
           highlight: true,
-          note: 'Strict Nested-CV Winner (within 0.0004)',
+          note: 'Post-Deadline Unranked Research',
         },
       ],
       takeaways: [
         'Always run Adversarial Validation on new feature blocks: +0.0748 local CV gain from Welch Coherence hid an Adv AUC = 0.9187 hardware polarity flip.',
         'Verify normalization across every modality: checking GeomMean/p60 only on EMG missed a 15–25% IMU amplitude collapse.',
-        'Trust NLL & Nested Group-CV over small Public LB slices: V50 traded -0.008 on the 34% Public split for -0.0176 OOF NLL and gained +0.03091 on the unseen 66% Private split.',
+        'Trust NLL & Nested Group-CV over small Public LB slices: V50 traded -0.008 on the 34% Public split for -0.0176 OOF NLL and gained +0.03091 on the unseen 66% Private split post-deadline.',
       ],
     },
   },
-  // TODO: Replace with your competition details (set isTemplate: false when populated)
-  {
-    id: 'competition-2-tabular',
-    featured: false,
-    isTemplate: true,
-    title: '[Add Past Kaggle Competition Name #2]',
-    year: '2025',
-    category: 'Tabular',
-    rank: 'Top X% / Rank #XXX',
-    publicScore: '0.XXXX',
-    privateScore: '0.XXXX',
-    keyTechnique:
-      'Multi-fold OOF feature interactions, target encoding, and GBDT stacking (Template Slot).',
-    summary:
-      '1-2 sentence summary of the problem, your feature engineering breakthrough, and validation strategy.',
-    stack: ['LightGBM', 'XGBoost', 'Optuna', 'Feature Engineering'],
-    githubUrl: '',
-    kaggleUrl: 'https://www.kaggle.com/anantthakkur',
-  },
-  // TODO: Replace with your competition details (set isTemplate: false when populated)
-  {
-    id: 'competition-3-vision',
-    featured: false,
-    isTemplate: true,
-    title: '[Add Past Kaggle Competition Name #3]',
-    year: '2025',
-    category: 'Computer Vision',
-    rank: 'Top X% / Rank #XXX',
-    publicScore: '0.XXXX',
-    privateScore: '0.XXXX',
-    keyTechnique:
-      'Backbone scaling, domain-specific augmentations, and TTA fold blending (Template Slot).',
-    summary:
-      '1-2 sentence summary of the architecture, augmentation pipeline, and ensembling approach.',
-    stack: ['PyTorch', 'timm', 'Albumentations', 'Mixed Precision'],
-    githubUrl: '',
-    kaggleUrl: 'https://www.kaggle.com/anantthakkur',
-  },
-  // TODO: Replace with your competition details (set isTemplate: false when populated)
-  {
-    id: 'competition-4-nlp',
-    featured: false,
-    isTemplate: true,
-    title: '[Add Past Kaggle Competition Name #4]',
-    year: '2025',
-    category: 'NLP',
-    rank: 'Top X% / Rank #XXX',
-    publicScore: '0.XXXX',
-    privateScore: '0.XXXX',
-    keyTechnique:
-      'Pretrained encoder fine-tuning, multi-sample dropout, and post-processing thresholds (Template Slot).',
-    summary:
-      '1-2 sentence summary of the transformer modeling approach, validation split, and threshold tuning.',
-    stack: ['Transformers', 'PyTorch', 'DeBERTa / Encoder', 'Stratified CV'],
-    githubUrl: '',
-    kaggleUrl: 'https://www.kaggle.com/anantthakkur',
-  },
+];
+
+export const KAGGLE_COMPETITION_CATEGORIES: ReadonlyArray<'All' | KaggleCategory> = [
+  'All',
+  ...Array.from(new Set(KAGGLE_COMPETITIONS.map((c) => c.category))),
 ];

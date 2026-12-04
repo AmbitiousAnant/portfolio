@@ -53,16 +53,16 @@ export function NavigationSystem() {
                 e.preventDefault();
                 navigateTo('home', e.currentTarget);
               }}
-              className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65E7F5]"
+              className="group flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65E7F5]"
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.14] bg-[#10182A]/90 font-mono text-xs font-semibold tracking-tight text-[#F5F7FF] transition-colors group-hover:border-[#65E7F5]/50">
                 AT
               </div>
               <div className="hidden flex-col sm:flex">
-                <span className="font-display text-xs font-semibold tracking-[0.16em] text-[#F5F7FF] uppercase">
+                <span className="font-display text-xs font-semibold tracking-[0.16em] whitespace-nowrap text-[#F5F7FF] uppercase">
                   Anant Thakkur
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.18em] text-[#727E95] uppercase">
+                <span className="hidden font-mono text-[10px] tracking-[0.16em] whitespace-nowrap text-[#727E95] uppercase 2xl:block">
                   AI/ML · Python · Agentic
                 </span>
               </div>
@@ -81,7 +81,7 @@ export function NavigationSystem() {
                         navigateTo(item.id, e.currentTarget);
                       }}
                       className={cn(
-                        'relative inline-flex items-center gap-1 rounded-lg px-2 py-1.5 font-mono text-[10.5px] tracking-[0.1em] whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65E7F5] xl:gap-1.5 xl:px-3 xl:text-[11px] xl:tracking-[0.15em]',
+                        'relative inline-flex items-center gap-1 rounded-lg px-1.5 py-1.5 font-mono text-[10.5px] tracking-[0.08em] whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65E7F5] xl:gap-1.5 xl:px-2.5 xl:text-[11px] xl:tracking-[0.12em]',
                         isActive
                           ? 'text-[#F5F7FF]'
                           : 'text-[#A8B1C5] hover:text-[#F5F7FF]'
@@ -119,7 +119,7 @@ export function NavigationSystem() {
                   e.preventDefault();
                   navigateTo('contact', e.currentTarget);
                 }}
-                className="hidden items-center gap-2 rounded-xl border border-white/[0.12] bg-[#10182A]/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-[#F5F7FF] transition-colors duration-200 hover:border-[#65E7F5]/45 hover:bg-[#10182A] sm:inline-flex"
+                className="hidden items-center gap-2 rounded-xl border border-white/[0.12] bg-[#10182A]/80 px-2.5 py-1.5 font-mono text-[10.5px] tracking-[0.12em] whitespace-nowrap text-[#F5F7FF] transition-colors duration-200 hover:border-[#65E7F5]/45 hover:bg-[#10182A] sm:inline-flex xl:px-3.5 xl:text-[11px] xl:tracking-[0.14em]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#65E7F5]" />
                 CONNECT
