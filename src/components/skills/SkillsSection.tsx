@@ -63,7 +63,7 @@ export function SkillsSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            index="04"
+            index="05"
             eyebrow="TECHNICAL CAPABILITY MATRIX"
             title="INTERACTIVE SKILL UNIVERSE"
             description="Select or hover any capability node to trace cross-layer architectural dependencies and see where each technology is applied."

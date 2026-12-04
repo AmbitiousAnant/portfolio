@@ -4,6 +4,7 @@ import { CursorAura } from '@/components/shared/CursorAura';
 import { HeroSection } from '@/components/hero/HeroSection';
 import { AboutSection } from '@/components/about/AboutSection';
 import { ProjectsSection } from '@/components/projects/ProjectsSection';
+import { KaggleSection } from '@/components/kaggle/KaggleSection';
 import { ExperienceSection } from '@/components/experience/ExperienceSection';
 import { SkillsSection } from '@/components/skills/SkillsSection';
 import { AchievementsSection } from '@/components/achievements/AchievementsSection';
@@ -25,6 +26,7 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
+        <KaggleSection />
         <ExperienceSection />
         <SkillsSection />
         <AchievementsSection />

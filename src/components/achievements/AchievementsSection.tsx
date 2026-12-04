@@ -28,7 +28,7 @@ export function AchievementsSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="05"
+          index="06"
           eyebrow="VERIFIED MILESTONES"
           title="ACHIEVEMENTS & CERTIFICATIONS"
           description="Competition placements, competitive programming ratings, algorithmic problem-solving volume, and completed technical credentials."

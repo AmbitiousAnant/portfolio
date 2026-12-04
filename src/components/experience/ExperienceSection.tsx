@@ -40,7 +40,7 @@ export function ExperienceSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="03"
+          index="04"
           eyebrow="LEADERSHIP & EXECUTION"
           title="EXPERIENCE BEYOND CODE"
           description="Combining technical multi-agent systems leadership in competitive engineering arenas with cross-functional campus entrepreneurship outreach."

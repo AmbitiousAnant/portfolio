@@ -69,7 +69,7 @@ export function ContactSection() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#65E7F5] uppercase">
                 <span className="inline-flex h-5 items-center rounded border border-[#65E7F5]/30 bg-[#65E7F5]/10 px-2 text-[11px]">
-                  06
+                  07
                 </span>
                 <span className="text-[#91BFFF]">DIRECT CONNECTION</span>
               </div>

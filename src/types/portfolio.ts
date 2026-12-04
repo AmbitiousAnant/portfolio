@@ -2,6 +2,7 @@ export type NavItemId =
   | 'home'
   | 'about'
   | 'projects'
+  | 'kaggle'
   | 'experience'
   | 'skills'
   | 'achievements'
@@ -127,4 +128,104 @@ export interface CertificationItem {
   issuer: string;
   title: string;
   credentialDetail: string;
+}
+
+export type KaggleCategory =
+  | 'Time-Series / Biosignals'
+  | 'Tabular'
+  | 'Computer Vision'
+  | 'NLP';
+
+export interface KaggleBadge {
+  label: string;
+  value: string;
+  sublabel: string;
+  tone: 'cyan' | 'ice' | 'violet';
+}
+
+export interface KagglePillar {
+  step: string;
+  title: string;
+  summary: string;
+  highlightMetric: string;
+}
+
+export interface KaggleMilestone {
+  version: string;
+  label: string;
+  pipeline: string;
+  cvScore?: string;
+  publicLb: string;
+  privateLb?: string;
+  highlight?: boolean;
+  note?: string;
+}
+
+export interface KaggleFilterBenchmark {
+  mode: string;
+  advAuc: string;
+  muscleBandShift: string;
+  mainsWall: string;
+  isWinner?: boolean;
+}
+
+export interface KaggleForensicRejection {
+  featureOrMethod: string;
+  verdict: 'REJECTED';
+  localGain: string;
+  shiftEvidence: string;
+  whyItFailed: string;
+}
+
+export interface KaggleModelFamily {
+  family: string;
+  models: {
+    name: string;
+    code: string;
+    detail: string;
+    score?: string;
+  }[];
+}
+
+export interface KaggleCaseStudy {
+  domain: string;
+  executiveSummary: string;
+  metricsBadges: KaggleBadge[];
+  pillars: KagglePillar[];
+  progression: KaggleMilestone[];
+  filterEquation?: string;
+  filterComparison?: KaggleFilterBenchmark[];
+  rejectedTraps?: KaggleForensicRejection[];
+  modelStack?: KaggleModelFamily[];
+  postProcessing?: string;
+  takeaways?: string[];
+}
+
+export interface KaggleCompetition {
+  id: string;
+  featured: boolean;
+  isTemplate?: boolean;
+  title: string;
+  year: string;
+  category: KaggleCategory;
+  rank: string;
+  publicScore: string;
+  privateScore: string;
+  cvScore?: string;
+  submissionsCount?: string;
+  keyTechnique: string;
+  summary: string;
+  stack: string[];
+  githubUrl: string;
+  kaggleUrl: string;
+  caseStudy?: KaggleCaseStudy;
+}
+
+export interface KaggleProfileMeta {
+  handle: string;
+  profileUrl: string;
+  bestPublicLb: string;
+  bestPrivateLb: string;
+  bestOfficialStanding: string;
+  specialties: string[];
 }

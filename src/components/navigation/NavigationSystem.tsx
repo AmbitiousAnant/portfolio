@@ -69,7 +69,7 @@ export function NavigationSystem() {
             </a>
 
             {/* Liquid Navigation Rail */}
-            <ul className="hidden items-center gap-1 rounded-xl border border-white/[0.06] bg-[#070912]/55 p-1 lg:flex">
+            <ul className="hidden items-center gap-0.5 rounded-xl border border-white/[0.06] bg-[#070912]/55 p-1 lg:flex xl:gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -81,7 +81,7 @@ export function NavigationSystem() {
                         navigateTo(item.id, e.currentTarget);
                       }}
                       className={cn(
-                        'relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] tracking-[0.15em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65E7F5]',
+                        'relative inline-flex items-center gap-1 rounded-lg px-2 py-1.5 font-mono text-[10.5px] tracking-[0.1em] whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65E7F5] xl:gap-1.5 xl:px-3 xl:text-[11px] xl:tracking-[0.15em]',
                         isActive
                           ? 'text-[#F5F7FF]'
                           : 'text-[#A8B1C5] hover:text-[#F5F7FF]'

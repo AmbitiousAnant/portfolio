@@ -24,6 +24,7 @@ export const IDENTITY = {
   email: 'ananthakkur19@gmail.com',
   github: 'https://github.com/AmbitiousAnant',
   linkedin: 'https://linkedin.com/in/anant-thakkur-4b970437a',
+  kaggle: 'https://www.kaggle.com/anantthakkur',
   resumeUrl: '/Anant_Thakkur_Resume.pdf',
   resumeFileName: 'Anant_Thakkur_Resume.pdf',
   positioning:
@@ -47,10 +48,11 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'HOME', code: '00', href: '#home' },
   { id: 'about', label: 'ABOUT', code: '01', href: '#about' },
   { id: 'projects', label: 'PROJECTS', code: '02', href: '#projects' },
-  { id: 'experience', label: 'EXPERIENCE', code: '03', href: '#experience' },
-  { id: 'skills', label: 'SKILLS', code: '04', href: '#skills' },
-  { id: 'achievements', label: 'ACHIEVEMENTS', code: '05', href: '#achievements' },
-  { id: 'contact', label: 'CONTACT', code: '06', href: '#contact' },
+  { id: 'kaggle', label: 'KAGGLE', code: '03', href: '#kaggle' },
+  { id: 'experience', label: 'EXPERIENCE', code: '04', href: '#experience' },
+  { id: 'skills', label: 'SKILLS', code: '05', href: '#skills' },
+  { id: 'achievements', label: 'ACHIEVEMENTS', code: '06', href: '#achievements' },
+  { id: 'contact', label: 'CONTACT', code: '07', href: '#contact' },
 ];
 
 export const ABOUT_CONTENT = {
@@ -354,10 +356,11 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: 'kaggle-emg',
-    title: 'Kaggle Aura EMG Challenge',
+    title: 'Kaggle VR Calibration-Free EMG Challenge (Aura / PiEEG)',
     category: 'ML Competition',
-    metric: 'Rank 225 / 406',
-    detail: 'Signal preprocessing and calibration modeling on EMG time-series data.',
+    metric: '#187 Official · 0.70421 Private (V50)',
+    detail:
+      'Official Private LB 0.67330 / Public LB 0.80248 across 31 submissions; post-deadline 7-model WideStop ensemble reached 0.70421 Private LB (matching 0.7046 Nested 5-Fold Group-CV within 0.0004).',
   },
 ];
 

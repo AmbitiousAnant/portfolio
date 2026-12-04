@@ -90,7 +90,7 @@ export default function RootLayout({
       '@type': 'EducationalOrganization',
       name: IDENTITY.education.institution,
     },
-    sameAs: [IDENTITY.github, IDENTITY.linkedin],
+    sameAs: [IDENTITY.github, IDENTITY.linkedin, IDENTITY.kaggle],
   };
 
   return (
