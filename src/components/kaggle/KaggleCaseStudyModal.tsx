@@ -8,26 +8,21 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Cpu,
+  FlaskConical,
   Layers,
   ShieldAlert,
+  Trophy,
   X,
 } from 'lucide-react';
 import type { KaggleCompetition } from '@/types/portfolio';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import { useReducedMotionPreference } from '@/hooks/useViewportAndMotion';
 import { GitHubIcon, KaggleIcon } from '@/components/shared/BrandIcons';
-import { cn } from '@/lib/utils';
 
 interface KaggleCaseStudyModalProps {
   competition: KaggleCompetition | null;
   onClose: () => void;
 }
-
-const BADGE_TONE_CLASSES = {
-  cyan: 'border-[#65E7F5]/30 bg-[#65E7F5]/10 text-[#65E7F5]',
-  ice: 'border-[#91BFFF]/30 bg-[#91BFFF]/10 text-[#91BFFF]',
-  violet: 'border-[#8875FF]/35 bg-[#8875FF]/12 text-[#B9A8FF]',
-} as const;
 
 export function KaggleCaseStudyModal({
   competition,
@@ -89,7 +84,7 @@ export function KaggleCaseStudyModal({
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-[#65E7F5] uppercase">
                   <span className="rounded border border-[#65E7F5]/30 bg-[#65E7F5]/10 px-2 py-0.5">
-                    DEEP-DIVE ENGINEERING REPORT
+                    TECHNICAL CASE STUDY REPORT
                   </span>
                   <span className="text-[#727E95]">{competition.year}</span>
                   <span className="text-[#91BFFF]">{caseStudy.domain}</span>
@@ -119,27 +114,90 @@ export function KaggleCaseStudyModal({
                 {caseStudy.executiveSummary}
               </p>
 
-              {/* Key Metric Badges */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {caseStudy.metricsBadges.map((badge) => (
-                  <div
-                    key={badge.label}
-                    className={cn(
-                      'rounded-2xl border p-4',
-                      BADGE_TONE_CLASSES[badge.tone]
-                    )}
-                  >
-                    <div className="font-mono text-[10px] tracking-[0.16em] uppercase opacity-80">
-                      {badge.label}
+              {/* Explicitly Separated Official Competition Result vs Post-Deadline Research */}
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <div className="rounded-2xl border border-[#65E7F5]/30 bg-[#0B1020]/85 p-5">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] text-[#65E7F5] uppercase">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Trophy className="h-3.5 w-3.5" />
+                      OFFICIAL COMPETITION RESULT
+                    </span>
+                    <span className="rounded border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-amber-200">
+                      RANK CHECK PENDING
+                    </span>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-3 gap-2.5">
+                    <div className="rounded-xl border border-white/[0.08] bg-[#070912]/80 p-3">
+                      <div className="font-mono text-[10px] text-[#727E95] uppercase">
+                        Public LB
+                      </div>
+                      <div className="mt-1 font-display text-lg font-bold text-[#91BFFF]">
+                        {caseStudy.officialResult.publicLb}
+                      </div>
                     </div>
-                    <div className="mt-1 font-display text-2xl font-bold text-[#F5F7FF]">
-                      {badge.value}
+                    <div className="rounded-xl border border-white/[0.08] bg-[#070912]/80 p-3">
+                      <div className="font-mono text-[10px] text-[#727E95] uppercase">
+                        Private LB
+                      </div>
+                      <div className="mt-1 font-display text-lg font-bold text-[#65E7F5]">
+                        {caseStudy.officialResult.privateLb}
+                      </div>
                     </div>
-                    <div className="mt-1 text-xs text-[#A8B1C5]">
-                      {badge.sublabel}
+                    <div className="rounded-xl border border-white/[0.08] bg-[#070912]/80 p-3">
+                      <div className="font-mono text-[10px] text-[#727E95] uppercase">
+                        Submissions
+                      </div>
+                      <div className="mt-1 font-display text-lg font-bold text-[#F5F7FF]">
+                        {caseStudy.officialResult.submissionsCount}
+                      </div>
                     </div>
                   </div>
-                ))}
+
+                  <div className="mt-3 rounded-xl border border-amber-300/20 bg-amber-400/[0.07] p-3 text-xs leading-relaxed text-amber-100/90">
+                    <div className="font-mono text-[11px] font-semibold text-amber-200">
+                      Standing across records: {caseStudy.officialResult.rankDisplay}
+                    </div>
+                    <p className="mt-1 text-[#A8B1C5]">
+                      {caseStudy.officialResult.rankConflictNote}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-[#8875FF]/35 bg-[#0B1020]/85 p-5">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] text-[#B9A8FF] uppercase">
+                    <span className="inline-flex items-center gap-1.5">
+                      <FlaskConical className="h-3.5 w-3.5" />
+                      POST-DEADLINE EXPERIMENTS
+                    </span>
+                    <span className="rounded border border-[#8875FF]/35 bg-[#8875FF]/15 px-2 py-0.5 text-[#B9A8FF]">
+                      NON-OFFICIAL
+                    </span>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-2 gap-2.5">
+                    <div className="rounded-xl border border-white/[0.08] bg-[#070912]/80 p-3">
+                      <div className="font-mono text-[10px] text-[#727E95] uppercase">
+                        V50 Private Eval
+                      </div>
+                      <div className="mt-1 font-display text-lg font-bold text-[#B9A8FF]">
+                        {caseStudy.postDeadlineResearch.privateScore}
+                      </div>
+                    </div>
+                    <div className="rounded-xl border border-white/[0.08] bg-[#070912]/80 p-3">
+                      <div className="font-mono text-[10px] text-[#727E95] uppercase">
+                        Nested Group-CV
+                      </div>
+                      <div className="mt-1 font-display text-sm font-bold text-[#F5F7FF]">
+                        {caseStudy.postDeadlineResearch.nestedCv}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="mt-3 text-xs leading-relaxed text-[#A8B1C5]">
+                    {caseStudy.postDeadlineResearch.improvementSummary}
+                  </p>
+                </div>
               </div>
 
               {/* Super-Gaussian WideStop Filter Equation & A/B Hardware Shift Table */}
@@ -334,7 +392,7 @@ export function KaggleCaseStudyModal({
                     className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#10182A] px-3.5 py-2 font-mono text-xs tracking-[0.12em] text-[#F5F7FF] uppercase transition-colors hover:border-[#65E7F5]/45"
                   >
                     <GitHubIcon className="h-3.5 w-3.5 text-[#65E7F5]" />
-                    <span>GitHub Repo / README</span>
+                    <span>GitHub Repo</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#727E95]" />
                   </a>
                 ) : null}

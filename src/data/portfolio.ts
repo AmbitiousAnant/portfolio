@@ -211,8 +211,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       {
         name: 'Multi-Agent LLM Systems',
-        connectsTo: ['LangChain', 'Guardrails', 'REST APIs'],
+        connectsTo: ['LangChain', 'AI Harness', 'Guardrails', 'REST APIs'],
         usedIn: ['Ascendant Agents (NSUT)', 'TRINETRA'],
+      },
+      {
+        name: 'AI Harness',
+        connectsTo: ['Multi-Agent LLM Systems', 'Deterministic LLM Programming', 'Guardrails', 'REST APIs'],
+        usedIn: ['TRINETRA', 'Ascendant Agents (NSUT)'],
+        detail:
+          'Evaluation and control layer managing stateless model routing, failover policies, and pre/post-flight telemetry.',
+      },
+      {
+        name: 'Deterministic LLM Programming',
+        connectsTo: ['AI Harness', 'Guardrails', 'FastAPI'],
+        usedIn: ['TRINETRA', 'SENTINEL V4'],
+        detail:
+          'Wrapping non-deterministic LLM calls with deterministic PII scrubbing, rule-based routing, and schema validation.',
       },
       {
         name: 'PEFT/LoRA',
@@ -270,8 +284,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       {
         name: 'EDA',
-        connectsTo: ['Python', 'Isolation Forest'],
+        connectsTo: ['Python', 'Data Visualization', 'Isolation Forest'],
         usedIn: ['STAGE-0 RESEARCH', 'Aura EMG'],
+      },
+      {
+        name: 'Data Visualization',
+        connectsTo: ['EDA', 'Python', 'Split-Conformal Calibration'],
+        usedIn: ['STAGE-0 RESEARCH', 'Aura EMG'],
+        detail:
+          'Spectral shift diagnostics, feature distribution audits, and uncertainty interval plotting.',
       },
     ],
   },
@@ -314,27 +335,36 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'bharatcode',
+    kind: 'award',
     title: '1st Place — BharatCode Build League 2026',
-    category: 'Hackathon Winner',
+    category: 'Hackathon Award',
     metric: '145/175 pts · 100/100 Community',
     detail: 'Awarded top rank with collaborative team project TRINETRA.',
+    sourceNote: 'Reconciles LinkedIn export entry "1st Prize at Build League 1" without duplicate listing.',
   },
   {
     id: 'ascendant-nsut',
+    kind: 'award',
     title: '2nd Prize — Ascendant Agents, NSUT 2026',
-    category: 'Agentic AI Competition',
+    category: 'Agentic AI Award',
     metric: '2nd Prize',
     detail: 'Led technical architecture of multi-agent LLM orchestration workflows.',
+    sourceNote: 'Resume-listed competition standing; official result certificate awaiting digital attachment.',
   },
   {
-    id: 'adobe-hackathon',
-    title: 'Adobe University Hackathon 2026 — Round 2 Qualifier',
-    category: 'National Hackathon',
-    metric: 'Round 2 Qualifier',
-    detail: 'Advanced past initial screening in the 2026 university innovation track.',
+    id: 'kaggle-emg',
+    kind: 'ranking',
+    title: 'Kaggle VR Calibration-Free EMG Challenge (Aura / PiEEG)',
+    category: 'ML Competition',
+    metric: '#187 Notes · 225/406 Resume',
+    detail:
+      'Official Public LB 0.80248 / Private LB 0.67330 (31 submissions). Separate post-deadline V50 experiment reached 0.70421.',
+    sourceNote:
+      'Ranking conflict flagged for manual Kaggle leaderboard check (#187 in solution notes vs. 225/406 in earlier resume).',
   },
   {
     id: 'codechef',
+    kind: 'ranking',
     title: 'CodeChef 2-Star',
     category: 'Competitive Programming',
     metric: 'Rating 1431',
@@ -342,6 +372,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: 'leetcode',
+    kind: 'ranking',
     title: 'LeetCode',
     category: 'Algorithms & Data Structures',
     metric: '171 solved · Rating 1390',
@@ -349,45 +380,86 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: 'dsa-total',
+    kind: 'ranking',
     title: '470+ DSA problems solved across platforms',
     category: 'Problem Solving',
     metric: '470+ Solved',
     detail: 'Cross-platform practice strengthening C++, Python and algorithmic fundamentals.',
   },
   {
-    id: 'kaggle-emg',
-    title: 'Kaggle VR Calibration-Free EMG Challenge (Aura / PiEEG)',
-    category: 'ML Competition',
-    metric: '#187 Official · 0.70421 Private (V50)',
-    detail:
-      'Official Private LB 0.67330 / Public LB 0.80248 across 31 submissions; post-deadline 7-model WideStop ensemble reached 0.70421 Private LB (matching 0.7046 Nested 5-Fold Group-CV within 0.0004).',
+    id: 'adobe-hackathon',
+    kind: 'participation',
+    title: 'Adobe University Hackathon 2026 — Round 2 Qualifier',
+    category: 'Hackathon Participation',
+    metric: 'Round 2 Qualifier',
+    detail: 'Advanced past initial screening in the 2026 university innovation track.',
   },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
+    id: 'oracle-ai-foundations',
+    category: 'Professional Certifications',
+    issuer: 'Oracle (Listed in LinkedIn Export)',
+    title: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',
+    credentialDetail: 'Credential Link Pending',
+    sourceLabel: 'LinkedIn Export · Certificate Pending',
+  },
+  {
     id: 'nasscom-eda',
+    category: 'Technical Courses',
     issuer: 'Nasscom FutureSkills Prime',
     title: 'Exploratory Data Analysis',
     credentialDetail: 'Gold · 87%',
+    sourceLabel: 'Resume & Portfolio Record',
   },
   {
     id: 'aws-ml',
+    category: 'Technical Courses',
     issuer: 'AWS Academy',
     title: 'Machine Learning Foundations',
     credentialDetail: '20 hours',
+    sourceLabel: 'Resume & Portfolio Record',
   },
   {
     id: 'nptel-ml',
+    category: 'Technical Courses',
     issuer: 'NPTEL IIT Kharagpur',
     title: 'Introduction to Machine Learning',
     credentialDetail: '65% proctored score',
+    sourceLabel: 'Resume & Portfolio Record',
+  },
+  {
+    id: 'python-101-ds',
+    category: 'Technical Courses',
+    issuer: 'Issuer Pending Certificate Document',
+    title: 'Python 101 for Data Science',
+    credentialDetail: 'Course Record',
+    sourceLabel: 'LinkedIn Export · Proof Pending',
+  },
+  {
+    id: 'legacy-js-v7',
+    category: 'Technical Courses',
+    issuer: 'Issuer Pending Certificate Document',
+    title: 'Legacy JavaScript Algorithms and Data Structures V7',
+    credentialDetail: 'Course Record',
+    sourceLabel: 'LinkedIn Export · Proof Pending',
+  },
+  {
+    id: 'llm-project-learning',
+    category: 'Technical Courses',
+    issuer: 'Issuer Pending Certificate Document',
+    title: 'LLM Based Project Learning',
+    credentialDetail: 'Course Record',
+    sourceLabel: 'LinkedIn Export · Title & Proof Pending',
   },
   {
     id: 'ibm-skillsbuild',
+    category: 'Workshops & Seminars',
     issuer: 'IBM SkillsBuild & Edunet Foundation',
     title: 'Generative AI, IBM Cloud and Cybersecurity Seminar',
-    credentialDetail: 'Completed',
+    credentialDetail: 'Seminar / Training Record',
+    sourceLabel: 'Training Seminar',
   },
 ];
 

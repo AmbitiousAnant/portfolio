@@ -9,7 +9,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Ongoing R&D',
     statusTone: 'research',
     shortDescription:
-      'An ongoing Python-based machine learning and privacy-oriented decision-support architecture integrating anomaly detection, split-conformal calibration, model integration and an Android application.',
+      'Exploratory AI-based decision-support research involving behavioral signals, anomaly detection and calibrated uncertainty estimation — built with Python, FastAPI, split-conformal calibration, and SQLCipher local storage.',
     cardTech: ['Python', 'FastAPI', 'Isolation Forest', 'Split-Conformal', 'SQLCipher'],
     visualType: 'sentinel',
     githubUrl: 'https://github.com/AmbitiousAnant/SENTINEL',
@@ -23,7 +23,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     detail: {
       overview:
-        'SENTINEL V4 is an ongoing Python-based edge AI and privacy-preserving decision-support architecture designed to explore proactive, local-first behavioral anomaly scoring and calibrated crisis-intake triage without cloud telemetry exposure.',
+        'SENTINEL V4 is ongoing exploratory AI-based decision-support research investigating local-first behavioral signals, anomaly detection, and calibrated uncertainty estimation without cloud telemetry exposure (not a clinically validated product or autonomous clinical intervention tool).',
       problemAndMotivation:
         'Conventional digital wellbeing and triage tools depend on continuous cloud transmission or long cold-start baselines, creating both privacy exposure and high drop-off friction during distress. SENTINEL explores whether modular on-device scoring, uncertainty calibration, and encrypted local persistence can work together locally.',
       architectureSummary:

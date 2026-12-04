@@ -4,12 +4,14 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
+  AlertCircle,
   ArrowUpRight,
   ChevronDown,
   ChevronUp,
+  FlaskConical,
   Layers,
-  Sparkles,
   TrendingUp,
+  Trophy,
 } from 'lucide-react';
 import type { KaggleCompetition } from '@/types/portfolio';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
@@ -23,17 +25,10 @@ interface FeaturedKaggleCaseStudyProps {
   onOpenModal: (competition: KaggleCompetition) => void;
 }
 
-const BADGE_STYLE_MAP = {
-  cyan: 'border-[#65E7F5]/30 bg-[#65E7F5]/10 text-[#65E7F5]',
-  ice: 'border-[#91BFFF]/30 bg-[#91BFFF]/10 text-[#91BFFF]',
-  violet: 'border-[#8875FF]/35 bg-[#8875FF]/12 text-[#B9A8FF]',
-} as const;
-
 function scaleScorePercent(scoreStr?: string): number {
   if (!scoreStr || scoreStr === '—') return 0;
   const num = Number.parseFloat(scoreStr);
   if (Number.isNaN(num)) return 0;
-  // Normalize 0.55..0.85 into 12%..100% bar width for crisp visual delta legibility
   return Math.max(12, Math.min(100, ((num - 0.55) / 0.3) * 100));
 }
 
@@ -46,6 +41,8 @@ export function FeaturedKaggleCaseStudy({
 
   const { caseStudy } = competition;
   if (!caseStudy) return null;
+
+  const { officialResult, postDeadlineResearch } = caseStudy;
 
   return (
     <motion.div
@@ -62,8 +59,7 @@ export function FeaturedKaggleCaseStudy({
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#65E7F5]/35 bg-[#65E7F5]/12 px-3 py-0.5 font-mono text-[10px] tracking-[0.16em] text-[#65E7F5] uppercase">
-                  <Sparkles className="h-3 w-3" />
-                  FLAGSHIP CASE STUDY · {competition.year}
+                  DOCUMENTED CASE STUDY · {competition.year}
                 </span>
                 <span className="rounded-full border border-[#8875FF]/35 bg-[#8875FF]/12 px-3 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#B9A8FF] uppercase">
                   {competition.category}
@@ -78,8 +74,9 @@ export function FeaturedKaggleCaseStudy({
                 Domain: {caseStudy.domain}
               </p>
 
+              {/* Accessible Overview for Recruiters */}
               <p className="mt-3 text-sm leading-relaxed text-[#A8B1C5] sm:text-base">
-                {competition.summary}
+                {caseStudy.recruiterOverview}
               </p>
             </div>
 
@@ -92,7 +89,7 @@ export function FeaturedKaggleCaseStudy({
                 className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#10182A]/85 px-3.5 py-2.5 font-mono text-xs tracking-[0.12em] text-[#F5F7FF] uppercase transition-colors hover:border-[#65E7F5]/45 hover:bg-[#10182A]"
               >
                 <GitHubIcon className="h-4 w-4 text-[#65E7F5]" />
-                <span>GitHub Repo / README</span>
+                <span>GitHub Repo</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#727E95]" />
               </a>
 
@@ -118,34 +115,109 @@ export function FeaturedKaggleCaseStudy({
             </div>
           </div>
 
-          {/* Key Metric Badges */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {caseStudy.metricsBadges.map((badge) => (
-              <div
-                key={badge.label}
-                className={cn(
-                  'rounded-2xl border bg-[#070912]/70 p-4 sm:p-5',
-                  BADGE_STYLE_MAP[badge.tone]
-                )}
-              >
-                <div className="font-mono text-[10px] tracking-[0.18em] uppercase opacity-85">
-                  {badge.label}
-                </div>
-                <div className="mt-1.5 font-display text-2xl font-bold text-[#F5F7FF] sm:text-[1.65rem]">
-                  {badge.value}
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#A8B1C5]">
-                  {badge.sublabel}
-                </p>
+          {/* Strictly Separated Blocks: Official Competition Result vs Post-Deadline Experiments */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {/* Official Competition Result */}
+            <div className="rounded-2xl border border-[#65E7F5]/25 bg-[#070912]/78 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#65E7F5] uppercase">
+                  <Trophy className="h-4 w-4" />
+                  OFFICIAL COMPETITION RESULT
+                </span>
+                <span className="rounded-md border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 font-mono text-[10px] text-amber-200 uppercase">
+                  Leaderboard Check Pending
+                </span>
               </div>
-            ))}
+
+              <div className="mt-4 grid grid-cols-3 gap-3">
+                <div className="rounded-xl border border-white/[0.08] bg-[#0B1020]/85 p-3">
+                  <div className="font-mono text-[10px] tracking-[0.12em] text-[#727E95] uppercase">
+                    Public LB
+                  </div>
+                  <div className="mt-1 font-display text-xl font-bold text-[#91BFFF] sm:text-2xl">
+                    {officialResult.publicLb}
+                  </div>
+                </div>
+                <div className="rounded-xl border border-white/[0.08] bg-[#0B1020]/85 p-3">
+                  <div className="font-mono text-[10px] tracking-[0.12em] text-[#727E95] uppercase">
+                    Private LB
+                  </div>
+                  <div className="mt-1 font-display text-xl font-bold text-[#65E7F5] sm:text-2xl">
+                    {officialResult.privateLb}
+                  </div>
+                </div>
+                <div className="rounded-xl border border-white/[0.08] bg-[#0B1020]/85 p-3">
+                  <div className="font-mono text-[10px] tracking-[0.12em] text-[#727E95] uppercase">
+                    Submissions
+                  </div>
+                  <div className="mt-1 font-display text-xl font-bold text-[#F5F7FF] sm:text-2xl">
+                    {officialResult.submissionsCount}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-amber-300/20 bg-amber-400/[0.06] p-3 text-xs leading-relaxed">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                <div>
+                  <div className="font-mono text-[11px] font-semibold text-amber-200">
+                    Rank across materials: {officialResult.rankDisplay}
+                  </div>
+                  <p className="mt-0.5 text-[#A8B1C5]">
+                    {officialResult.rankConflictNote}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Post-Deadline Experiments */}
+            <div className="rounded-2xl border border-[#8875FF]/30 bg-[#070912]/78 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#B9A8FF] uppercase">
+                  <FlaskConical className="h-4 w-4" />
+                  POST-DEADLINE EXPERIMENTS
+                </span>
+                <span className="rounded-md border border-[#8875FF]/35 bg-[#8875FF]/15 px-2 py-0.5 font-mono text-[10px] text-[#B9A8FF] uppercase">
+                  Non-Official Research
+                </span>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-white/[0.08] bg-[#0B1020]/85 p-3">
+                  <div className="font-mono text-[10px] tracking-[0.12em] text-[#727E95] uppercase">
+                    V50 Private Evaluation
+                  </div>
+                  <div className="mt-1 font-display text-xl font-bold text-[#B9A8FF] sm:text-2xl">
+                    {postDeadlineResearch.privateScore}
+                  </div>
+                  <div className="mt-0.5 font-mono text-[10px] text-[#727E95]">
+                    Post-deadline check (unranked)
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-white/[0.08] bg-[#0B1020]/85 p-3">
+                  <div className="font-mono text-[10px] tracking-[0.12em] text-[#727E95] uppercase">
+                    Validation Alignment
+                  </div>
+                  <div className="mt-1 font-display text-lg font-bold text-[#F5F7FF]">
+                    0.7046
+                  </div>
+                  <div className="mt-0.5 font-mono text-[10px] text-[#91BFFF]">
+                    Nested 5-Fold Group-CV (within 0.0004)
+                  </div>
+                </div>
+              </div>
+
+              <p className="mt-3.5 text-xs leading-relaxed text-[#A8B1C5]">
+                {postDeadlineResearch.improvementSummary}
+              </p>
+            </div>
           </div>
 
-          {/* 3 Concise Visual Engineering Pillars */}
+          {/* High-Level 3 Engineering Pillars */}
           <div>
             <div className="mb-4 flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#65E7F5] uppercase">
               <Activity className="h-4 w-4" />
-              <span>ENGINEERING BREAKTHROUGH · 3 FORENSIC PILLARS</span>
+              <span>PIPELINE HIGHLIGHTS · 3 ENGINEERING PILLARS</span>
             </div>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -175,114 +247,7 @@ export function FeaturedKaggleCaseStudy({
             </div>
           </div>
 
-          {/* Progression Mini-Table / Visual Bar */}
-          <div className="rounded-2xl border border-white/[0.09] bg-[#070912]/78 p-5 sm:p-6">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-[#91BFFF] uppercase">
-                <TrendingUp className="h-4 w-4 text-[#65E7F5]" />
-                <span>SUBMISSION PROGRESSION · NARROW NOTCH TO WIDESTOP CV WINNER</span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] text-[#A8B1C5] uppercase">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#91BFFF]" />
-                  Public LB (34%)
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#65E7F5]" />
-                  Private LB (66%)
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-5 space-y-3.5">
-              {caseStudy.progression.map((step) => {
-                const publicWidth = scaleScorePercent(step.publicLb);
-                const privateWidth = scaleScorePercent(step.privateLb);
-                return (
-                  <div
-                    key={step.version}
-                    className={cn(
-                      'rounded-xl border p-3.5 transition-colors',
-                      step.highlight
-                        ? 'border-[#65E7F5]/30 bg-[#10182A]/80'
-                        : 'border-white/[0.06] bg-[#0B1020]/60'
-                    )}
-                  >
-                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={cn(
-                            'rounded px-2 py-0.5 font-mono text-[11px] font-semibold',
-                            step.highlight
-                              ? 'bg-[#65E7F5]/18 text-[#65E7F5]'
-                              : 'bg-white/[0.06] text-[#A8B1C5]'
-                          )}
-                        >
-                          {step.version}
-                        </span>
-                        <span className="font-display text-sm font-semibold text-[#F5F7FF]">
-                          {step.label}
-                        </span>
-                        {step.note ? (
-                          <span className="rounded-md border border-[#8875FF]/35 bg-[#8875FF]/12 px-2 py-0.5 font-mono text-[10px] text-[#B9A8FF]">
-                            {step.note}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                        {step.cvScore ? (
-                          <span className="text-[#727E95]">
-                            CV <span className="text-[#A8B1C5]">{step.cvScore}</span>
-                          </span>
-                        ) : null}
-                        <span className="text-[#91BFFF]">
-                          Pub <span className="font-semibold">{step.publicLb}</span>
-                        </span>
-                        <span className="text-[#65E7F5]">
-                          Priv{' '}
-                          <span className="font-semibold">
-                            {step.privateLb ?? '—'}
-                          </span>
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Comparative Visual Score Bars */}
-                    <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-4">
-                      <div className="flex items-center gap-2">
-                        <span className="w-10 shrink-0 font-mono text-[10px] text-[#727E95]">
-                          PUB
-                        </span>
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#91BFFF]/70 to-[#91BFFF]"
-                            style={{ width: `${publicWidth}%` }}
-                          />
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="w-10 shrink-0 font-mono text-[10px] text-[#727E95]">
-                          PRIV
-                        </span>
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                          {privateWidth > 0 ? (
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-[#65E7F5]/75 to-[#8875FF]"
-                              style={{ width: `${privateWidth}%` }}
-                            />
-                          ) : null}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Inline Expandable Forensic & 7-Model Drawer Preview */}
+          {/* Expandable Technical Breakdown (Progression, Signal Filter Equation, Forensic Audits) */}
           <div className="rounded-2xl border border-white/[0.08] bg-[#0B1020]/60">
             <button
               type="button"
@@ -292,8 +257,8 @@ export function FeaturedKaggleCaseStudy({
             >
               <span>
                 {inlineExpanded
-                  ? 'Hide Inline Forensic Audit & 7-Model Breakdown'
-                  : 'Inspect Inline Forensic Audits, Equation & 7-Model Breakdown'}
+                  ? 'Hide Technical Breakdown, V37–V50 Progression & Forensic Audits'
+                  : 'Expand Technical Breakdown, V37–V50 Progression & Forensic Audits'}
               </span>
               {inlineExpanded ? (
                 <ChevronUp className="h-4 w-4 shrink-0 text-[#65E7F5]" />
@@ -303,7 +268,113 @@ export function FeaturedKaggleCaseStudy({
             </button>
 
             {inlineExpanded ? (
-              <div className="space-y-5 border-t border-white/[0.08] px-5 py-5">
+              <div className="space-y-6 border-t border-white/[0.08] px-5 py-5">
+                {/* Progression Mini-Table / Visual Bar */}
+                <div className="rounded-2xl border border-white/[0.09] bg-[#070912]/78 p-4 sm:p-5">
+                  <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                    <div className="flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#91BFFF] uppercase">
+                      <TrendingUp className="h-4 w-4 text-[#65E7F5]" />
+                      <span>SUBMISSION PROGRESSION · NARROW NOTCH TO WIDESTOP</span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] text-[#A8B1C5] uppercase">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-[#91BFFF]" />
+                        Public LB (34%)
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-[#65E7F5]" />
+                        Private LB (66%)
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 space-y-3">
+                    {caseStudy.progression.map((step) => {
+                      const publicWidth = scaleScorePercent(step.publicLb);
+                      const privateWidth = scaleScorePercent(step.privateLb);
+                      return (
+                        <div
+                          key={step.version}
+                          className={cn(
+                            'rounded-xl border p-3.5 transition-colors',
+                            step.highlight
+                              ? 'border-[#65E7F5]/30 bg-[#10182A]/80'
+                              : 'border-white/[0.06] bg-[#0B1020]/60'
+                          )}
+                        >
+                          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span
+                                className={cn(
+                                  'rounded px-2 py-0.5 font-mono text-[11px] font-semibold',
+                                  step.highlight
+                                    ? 'bg-[#65E7F5]/18 text-[#65E7F5]'
+                                    : 'bg-white/[0.06] text-[#A8B1C5]'
+                                )}
+                              >
+                                {step.version}
+                              </span>
+                              <span className="font-display text-sm font-semibold text-[#F5F7FF]">
+                                {step.label}
+                              </span>
+                              {step.note ? (
+                                <span className="rounded-md border border-[#8875FF]/35 bg-[#8875FF]/12 px-2 py-0.5 font-mono text-[10px] text-[#B9A8FF]">
+                                  {step.note}
+                                </span>
+                              ) : null}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                              {step.cvScore ? (
+                                <span className="text-[#727E95]">
+                                  CV <span className="text-[#A8B1C5]">{step.cvScore}</span>
+                                </span>
+                              ) : null}
+                              <span className="text-[#91BFFF]">
+                                Pub <span className="font-semibold">{step.publicLb}</span>
+                              </span>
+                              <span className="text-[#65E7F5]">
+                                Priv{' '}
+                                <span className="font-semibold">
+                                  {step.privateLb ?? '—'}
+                                </span>
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-4">
+                            <div className="flex items-center gap-2">
+                              <span className="w-10 shrink-0 font-mono text-[10px] text-[#727E95]">
+                                PUB
+                              </span>
+                              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+                                <div
+                                  className="h-full rounded-full bg-gradient-to-r from-[#91BFFF]/70 to-[#91BFFF]"
+                                  style={{ width: `${publicWidth}%` }}
+                                />
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="w-10 shrink-0 font-mono text-[10px] text-[#727E95]">
+                                PRIV
+                              </span>
+                              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+                                {privateWidth > 0 ? (
+                                  <div
+                                    className="h-full rounded-full bg-gradient-to-r from-[#65E7F5]/75 to-[#8875FF]"
+                                    style={{ width: `${privateWidth}%` }}
+                                  />
+                                ) : null}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {caseStudy.filterEquation ? (
                   <div className="rounded-xl border border-[#65E7F5]/20 bg-[#070912]/80 p-3.5">
                     <div className="font-mono text-[10px] tracking-[0.14em] text-[#727E95] uppercase">

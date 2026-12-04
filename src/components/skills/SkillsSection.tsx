@@ -81,6 +81,11 @@ export function SkillsSection() {
               <div className="mt-2 font-display text-lg font-semibold text-[#F5F7FF]">
                 {activeSkillMeta.skill.name}
               </div>
+              {activeSkillMeta.skill.detail ? (
+                <p className="mt-1.5 text-xs leading-relaxed text-[#A8B1C5]">
+                  {activeSkillMeta.skill.detail}
+                </p>
+              ) : null}
               <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[#F5F7FF]">
                 <span className="text-[#727E95]">CONNECTED:</span>
                 {activeSkillMeta.skill.connectsTo.map((c) => (
