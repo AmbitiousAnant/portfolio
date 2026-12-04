@@ -111,7 +111,11 @@ export function HyperspaceBackdrop({
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     >
       {reducedMotion ? (
-        <HyperspaceStaticFallback />
+        <Hyperspace2DFallback
+          warpBoost={false}
+          isCompact={isCompact}
+          staticMode
+        />
       ) : webglSupported ? (
         <CanvasErrorBoundary
           fallback={

@@ -6,6 +6,7 @@ interface ScatterCylinderFallbackProps {
   rotationValue: number;
   scatterPulse: number;
   isDragging: boolean;
+  staticMode?: boolean;
 }
 
 const PALETTE = ['#65e7f5', '#91bfff', '#8875ff', '#b9a8ff'];
@@ -14,6 +15,7 @@ export function ScatterCylinderFallbackCanvas({
   rotationValue,
   scatterPulse,
   isDragging,
+  staticMode = false,
 }: ScatterCylinderFallbackProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rotRef = useRef(rotationValue);
@@ -36,12 +38,6 @@ export function ScatterCylinderFallbackCanvas({
     let width = (canvas.width = canvas.offsetWidth || 960);
     let height = (canvas.height = canvas.offsetHeight || 520);
 
-    const onResize = () => {
-      width = canvas.width = canvas.offsetWidth || 960;
-      height = canvas.height = canvas.offsetHeight || 520;
-    };
-    window.addEventListener('resize', onResize);
-
     const count = 280;
     const nodes = Array.from({ length: count }, (_, i) => {
       const theta = (i / count) * Math.PI * 2 * 5;
@@ -55,24 +51,19 @@ export function ScatterCylinderFallbackCanvas({
       };
     });
 
-    let rafId = 0;
-    let t = 0;
-    let scatter = 0;
-
-    const render = () => {
-      t += 0.008;
-      scatter += (scatterTargetRef.current - scatter) * 0.08;
-
+    const drawFrame = (timeOffset: number, scatterAmt: number) => {
       ctx.clearRect(0, 0, width, height);
       const cx = width * 0.5;
       const cy = height * 0.5;
       const baseRadius = Math.min(width * 0.38, 420);
-      const rotOffset = -rotRef.current * ((54 * Math.PI) / 180) + t * 0.35;
+      const rotOffset =
+        -rotRef.current * ((54 * Math.PI) / 180) + timeOffset * 0.35;
 
       for (const node of nodes) {
         const angle = node.theta + rotOffset;
-        const r = baseRadius * (1 + scatter * (node.burstR - 1));
-        const yVal = (node.y + scatter * (node.burstY - node.y)) * (height * 0.36);
+        const r = baseRadius * (1 + scatterAmt * (node.burstR - 1));
+        const yVal =
+          (node.y + scatterAmt * (node.burstY - node.y)) * (height * 0.36);
 
         const x3d = Math.cos(angle) * r;
         const z3d = Math.sin(angle) * r;
@@ -89,6 +80,30 @@ export function ScatterCylinderFallbackCanvas({
         ctx.fill();
       }
       ctx.globalAlpha = 1;
+    };
+
+    const onResize = () => {
+      width = canvas.width = canvas.offsetWidth || 960;
+      height = canvas.height = canvas.offsetHeight || 520;
+      if (staticMode) drawFrame(0, 0);
+    };
+    window.addEventListener('resize', onResize);
+
+    if (staticMode) {
+      drawFrame(0, 0);
+      return () => {
+        window.removeEventListener('resize', onResize);
+      };
+    }
+
+    let rafId = 0;
+    let t = 0;
+    let scatter = 0;
+
+    const render = () => {
+      t += 0.008;
+      scatter += (scatterTargetRef.current - scatter) * 0.08;
+      drawFrame(t, scatter);
       rafId = window.requestAnimationFrame(render);
     };
 
@@ -97,7 +112,7 @@ export function ScatterCylinderFallbackCanvas({
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', onResize);
     };
-  }, []);
+  }, [staticMode, rotationValue]);
 
   return (
     <canvas

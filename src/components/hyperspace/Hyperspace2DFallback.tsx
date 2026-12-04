@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 interface Hyperspace2DFallbackProps {
   warpBoost: boolean;
   isCompact: boolean;
+  staticMode?: boolean;
 }
 
 interface Star2D {
@@ -17,9 +18,15 @@ interface Star2D {
 
 const PALETTE = ['#65e7f5', '#91bfff', '#8875ff', '#b9a8ff', '#f5f7ff'];
 
+function seeded(n: number) {
+  const x = Math.sin(n * 17.13 + 31.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 export function Hyperspace2DFallback({
   warpBoost,
   isCompact,
+  staticMode = false,
 }: Hyperspace2DFallbackProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boostRef = useRef(warpBoost);
@@ -37,25 +44,18 @@ export function Hyperspace2DFallback({
     let width = (canvas.width = canvas.offsetWidth || window.innerWidth);
     let height = (canvas.height = canvas.offsetHeight || window.innerHeight);
 
-    const handleResize = () => {
-      width = canvas.width = canvas.offsetWidth || window.innerWidth;
-      height = canvas.height = canvas.offsetHeight || window.innerHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
     const starCount = isCompact ? 150 : 340;
     const stars: Star2D[] = Array.from({ length: starCount }, (_, i) => {
-      const z = Math.random() * width + 1;
+      const z = seeded(i * 3 + 1) * width + 1;
       return {
-        x: (Math.random() - 0.5) * width * 1.4,
-        y: (Math.random() - 0.5) * height * 1.4,
+        x: (seeded(i * 3 + 2) - 0.5) * width * 1.4,
+        y: (seeded(i * 3 + 3) - 0.5) * height * 1.4,
         z,
-        pz: z,
+        pz: z + 24,
         color: PALETTE[i % PALETTE.length],
       };
     });
 
-    // Fibonacci sphere points for the interactive AI particle network
     const sphereCount = isCompact ? 180 : 420;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     const spherePts = Array.from({ length: sphereCount }, (_, i) => {
@@ -70,6 +70,51 @@ export function Hyperspace2DFallback({
         color: PALETTE[i % 4],
       };
     });
+
+    const drawStaticFrame = () => {
+      ctx.fillStyle = '#070912';
+      ctx.fillRect(0, 0, width, height);
+      const cx = width * 0.65;
+      const cy = height * 0.45;
+
+      for (const s of stars) {
+        const sx = (s.x / s.z) * (width * 0.55) + cx;
+        const sy = (s.y / s.z) * (width * 0.55) + cy;
+        const alpha = Math.max(0.18, Math.min(0.85, 1 - s.z / width));
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(0.9, (1 - s.z / width) * 2), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const sphereRadius = Math.min(width, height) * (isCompact ? 0.22 : 0.23);
+      for (const p of spherePts) {
+        const depth = (p.z + 1.4) / 2.4;
+        const sx = cx + p.x * sphereRadius;
+        const sy = cy + p.y * sphereRadius;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0.08, depth * 0.55);
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(0.8, depth * 1.6), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const handleResize = () => {
+      width = canvas.width = canvas.offsetWidth || window.innerWidth;
+      height = canvas.height = canvas.offsetHeight || window.innerHeight;
+      if (staticMode) drawStaticFrame();
+    };
+    window.addEventListener('resize', handleResize);
+
+    if (staticMode) {
+      drawStaticFrame();
+      return () => {
+        window.removeEventListener('resize', handleResize);
+      };
+    }
 
     let pointerX = 0;
     let pointerY = 0;
@@ -119,7 +164,6 @@ export function Hyperspace2DFallback({
         ctx.stroke();
       }
 
-      // Organic AI particle sphere near vanishing core
       const sphereRadius = Math.min(width, height) * (isCompact ? 0.22 : 0.23);
       const rotY = time * 0.45 + pointerX * 0.004;
       const cosR = Math.cos(rotY);
@@ -149,7 +193,7 @@ export function Hyperspace2DFallback({
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', onPointer);
     };
-  }, [isCompact]);
+  }, [isCompact, staticMode]);
 
   return (
     <canvas

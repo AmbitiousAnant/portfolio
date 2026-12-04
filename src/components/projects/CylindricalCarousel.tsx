@@ -88,6 +88,7 @@ export function CylindricalCarousel({
     window.setTimeout(() => setScatterPulse(0), 420);
   }, [reducedMotion]);
 
+  // Mobile strip scroll sync
   useEffect(() => {
     if (!isCompact || !mobileStripRef.current) return;
     const container = mobileStripRef.current;
@@ -101,8 +102,9 @@ export function CylindricalCarousel({
     });
   }, [activeIndex, isCompact, reducedMotion]);
 
+  // Desktop sync toward external activeIndex changes
   useEffect(() => {
-    if (isCompact || reducedMotion) {
+    if (isCompact) {
       rotationRef.current = activeIndex;
       snapTargetRef.current = activeIndex;
       modeRef.current = 'idle';
@@ -110,6 +112,13 @@ export function CylindricalCarousel({
     }
 
     if (modeRef.current === 'drag') return;
+
+    if (reducedMotion) {
+      rotationRef.current = activeIndex;
+      snapTargetRef.current = activeIndex;
+      modeRef.current = 'idle';
+      return;
+    }
 
     const currentNearest =
       ((Math.round(rotationRef.current) % count) + count) % count;
@@ -123,6 +132,7 @@ export function CylindricalCarousel({
     }
   }, [activeIndex, count, isCompact, reducedMotion]);
 
+  // Physics loop (only animates continuously when !reducedMotion; manual drag updates renderRotation directly)
   useEffect(() => {
     if (isCompact || reducedMotion) return;
 
@@ -170,9 +180,11 @@ export function CylindricalCarousel({
     [activeIndex, count, onSelectIndex, triggerScatter]
   );
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isCompact || reducedMotion) return;
-    if ((e.target as HTMLElement).closest('a, button')) return;
+  // Window-level drag tracking works reliably across 3D preserve-3d card layers & automated tests
+  const startDragSession = (clientX: number, target: EventTarget | null) => {
+    if (isCompact) return;
+    if ((target as HTMLElement | null)?.closest('a, button')) return;
+
     modeRef.current = 'drag';
     setIsDraggingUI(true);
     setCardSpot({ active: false, x: 50, y: 50, rx: 0, ry: 0 });
@@ -180,67 +192,87 @@ export function CylindricalCarousel({
     dragTotalDxRef.current = 0;
     dragStartIndexRef.current = activeIndex;
     velocityRef.current = 0;
-    lastPointerXRef.current = e.clientX;
+    lastPointerXRef.current = clientX;
     lastPointerTimeRef.current = performance.now();
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      // Synthetic pointer events in automated browsers may skip capture
-    }
-  };
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (modeRef.current !== 'drag' || isCompact || reducedMotion) return;
-    const now = performance.now();
-    const dx = e.clientX - lastPointerXRef.current;
-    const dt = Math.max(8, now - lastPointerTimeRef.current);
+    const handleWindowMove = (moveClientX: number) => {
+      if (modeRef.current !== 'drag') return;
+      const now = performance.now();
+      const dx = moveClientX - lastPointerXRef.current;
+      const dt = Math.max(8, now - lastPointerTimeRef.current);
 
-    dragTotalDxRef.current += dx;
-    if (Math.abs(dragTotalDxRef.current) > 4) {
-      dragMovedRef.current = true;
-    }
+      dragTotalDxRef.current += dx;
+      if (Math.abs(dragTotalDxRef.current) > 4) {
+        dragMovedRef.current = true;
+      }
 
-    const rotationDelta = -dx / 160;
-    rotationRef.current += rotationDelta;
-    velocityRef.current = Math.max(
-      -0.24,
-      Math.min(0.24, (rotationDelta / dt) * 14)
-    );
+      const rotationDelta = -dx / 150;
+      rotationRef.current += rotationDelta;
+      velocityRef.current = Math.max(
+        -0.24,
+        Math.min(0.24, (rotationDelta / dt) * 14)
+      );
+      setRenderRotation(rotationRef.current);
 
-    lastPointerXRef.current = e.clientX;
-    lastPointerTimeRef.current = now;
-  };
+      lastPointerXRef.current = moveClientX;
+      lastPointerTimeRef.current = now;
+    };
 
-  const handlePointerUp = () => {
-    if (modeRef.current !== 'drag') return;
-    setIsDraggingUI(false);
+    const onPointerMove = (ev: PointerEvent) => handleWindowMove(ev.clientX);
+    const onMouseMove = (ev: MouseEvent) => handleWindowMove(ev.clientX);
 
-    if (Math.abs(velocityRef.current) >= 0.025) {
-      modeRef.current = 'coast';
-      return;
-    }
+    const endDrag = () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('pointerup', endDrag);
+      window.removeEventListener('mouseup', endDrag);
+      window.removeEventListener('pointercancel', endDrag);
 
-    let snapped = Math.round(rotationRef.current);
-    const startIdx = dragStartIndexRef.current;
-    const currentNormalized = ((snapped % count) + count) % count;
+      if (modeRef.current !== 'drag') return;
+      setIsDraggingUI(false);
 
-    if (
-      Math.abs(dragTotalDxRef.current) >= 45 &&
-      currentNormalized === startIdx
-    ) {
-      snapped =
-        Math.round(rotationRef.current) + (dragTotalDxRef.current < 0 ? 1 : -1);
-    }
+      if (!reducedMotion && Math.abs(velocityRef.current) >= 0.025) {
+        modeRef.current = 'coast';
+        return;
+      }
 
-    snapTargetRef.current = snapped;
-    modeRef.current = 'snap';
-    const normalized = ((snapped % count) + count) % count;
-    triggerScatter();
-    onSelectIndex(normalized, false);
+      let snapped = Math.round(rotationRef.current);
+      const startIdx = dragStartIndexRef.current;
+      const currentNormalized = ((snapped % count) + count) % count;
+
+      if (
+        Math.abs(dragTotalDxRef.current) >= 42 &&
+        currentNormalized === startIdx
+      ) {
+        snapped =
+          Math.round(rotationRef.current) +
+          (dragTotalDxRef.current < 0 ? 1 : -1);
+      }
+
+      const normalized = ((snapped % count) + count) % count;
+      if (reducedMotion) {
+        rotationRef.current = normalized;
+        snapTargetRef.current = normalized;
+        modeRef.current = 'idle';
+        setRenderRotation(normalized);
+      } else {
+        snapTargetRef.current = snapped;
+        modeRef.current = 'snap';
+      }
+
+      triggerScatter();
+      onSelectIndex(normalized, false);
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('mouseup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (isCompact || reducedMotion) return;
+    if (isCompact) return;
     const horizontalIntent =
       Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
     if (!horizontalIntent) return;
@@ -265,8 +297,13 @@ export function CylindricalCarousel({
     }
   };
 
-  const displayedRotation =
-    isCompact || reducedMotion ? activeIndex : renderRotation;
+  const displayedRotation = isCompact
+    ? activeIndex
+    : isDraggingUI
+      ? renderRotation
+      : reducedMotion
+        ? activeIndex
+        : renderRotation;
 
   if (isCompact) {
     return (
@@ -324,7 +361,7 @@ export function CylindricalCarousel({
                       onSelectIndex(idx, true);
                       document
                         .getElementById('project-detail-stage')
-                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        ?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
                     }}
                     className="rounded-lg bg-[#F5F7FF] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#070912]"
                   >
@@ -392,37 +429,37 @@ export function CylindricalCarousel({
       aria-label="Interactive 3D Scatter Cylinder Project Carousel. Drag horizontally, press arrow keys, or click Scatter."
       className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#0B1020]/65 px-4 pt-6 pb-7 shadow-[0_32px_90px_-30px_rgba(2,4,12,0.95)] backdrop-blur-xl focus-visible:outline-2 focus-visible:outline-[#65E7F5]"
     >
-      {!reducedMotion ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-85"
-        >
-          {webglSupported ? (
-            <ScatterErrorBoundary
-              fallback={
-                <ScatterCylinderFallbackCanvas
-                  rotationValue={displayedRotation}
-                  scatterPulse={scatterPulse}
-                  isDragging={isDraggingUI}
-                />
-              }
-            >
-              <ScatterCylinderCanvas
+      {/* Scatter Cylinder Canvas (animated when !reducedMotion, calm static lattice when reducedMotion) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-85"
+      >
+        {!reducedMotion && webglSupported ? (
+          <ScatterErrorBoundary
+            fallback={
+              <ScatterCylinderFallbackCanvas
                 rotationValue={displayedRotation}
                 scatterPulse={scatterPulse}
                 isDragging={isDraggingUI}
-                isCompact={isTablet}
               />
-            </ScatterErrorBoundary>
-          ) : (
-            <ScatterCylinderFallbackCanvas
+            }
+          >
+            <ScatterCylinderCanvas
               rotationValue={displayedRotation}
               scatterPulse={scatterPulse}
               isDragging={isDraggingUI}
+              isCompact={isTablet}
             />
-          )}
-        </div>
-      ) : null}
+          </ScatterErrorBoundary>
+        ) : (
+          <ScatterCylinderFallbackCanvas
+            rotationValue={displayedRotation}
+            scatterPulse={scatterPulse}
+            isDragging={isDraggingUI}
+            staticMode={reducedMotion}
+          />
+        )}
+      </div>
 
       {/* Top Cylinder Telemetry & Scatter Pulse */}
       <div className="relative z-10 mb-3 flex flex-wrap items-center justify-between gap-4 px-2 font-mono text-[11px] tracking-[0.16em] text-[#727E95] uppercase">
@@ -449,10 +486,7 @@ export function CylindricalCarousel({
 
       {/* 3D Cylindrical Perspective Stage */}
       <div
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
+        onPointerDown={(e) => startDragSession(e.clientX, e.target)}
         onDragStart={(e) => e.preventDefault()}
         className="relative z-10 mx-auto h-[505px] w-full cursor-grab overflow-visible select-none active:cursor-grabbing"
         style={{
@@ -546,7 +580,6 @@ export function CylindricalCarousel({
                     : 'cursor-pointer border-white/[0.08] hover:border-[#91BFFF]/35'
                 )}
               >
-                {/* Reflective Top Edge & Interactive Card Spotlight */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#65E7F5]/55 to-transparent"
@@ -627,7 +660,8 @@ export function CylindricalCarousel({
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${project.title} GitHub Repository`}
+                        aria-label={`${project.title} Source Code`}
+                        title="Source Code (GitHub)"
                         className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.11] bg-[#10182A]/80 text-[#F5F7FF] transition-colors hover:border-[#65E7F5]/45"
                       >
                         <GitHubIcon className="h-3.5 w-3.5" />
@@ -637,7 +671,8 @@ export function CylindricalCarousel({
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${project.title} Live Deployment`}
+                          aria-label={`${project.title} Live Demo`}
+                          title="Open Live Demo"
                           className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#65E7F5]/35 bg-[#65E7F5]/10 text-[#65E7F5] transition-colors hover:bg-[#65E7F5]/20"
                         >
                           <ArrowUpRight className="h-3.5 w-3.5" />
